@@ -75,13 +75,13 @@ Belajar dari interaksi dan reward
   1. Umpan balik berupa **reward**, bukan label jawaban benar.
   2. **Aksi agen memengaruhi data** yang diterimanya berikutnya.
   3. Agen memperbarui strateginya secara **bertahap** dari pengalaman.
-- Tujuan: menemukan **kebijakan** (policy) $\pi$, pemetaan state ke aksi, yang memaksimalkan **reward kumulatif harapan**.
+- Tujuan: menemukan **kebijakan** (policy) $\pi$, pemetaan state ke aksi, yang memaksimalkan **reward kumulatif** (reward dari awal sampai goal didapatkan - episode).
 
 | Paradigma | Data | Sinyal belajar |
 |---|---|---|
 | Supervised | pasangan $(x, y)$ tetap | label benar |
 | Unsupervised | $x$ saja | struktur data |
-| Reinforcement | dihasilkan oleh aksi agen sendiri | reward skalar, sering tertunda |
+| Reinforcement | dihasilkan oleh aksi agen sendiri | reward |
 
 ---
 
