@@ -1,0 +1,2428 @@
+{
+ "kelas": "RB",
+ "mata_kuliah": "Machine Learning Operations (MLOps)",
+ "generated": "2026-12-19 14:34",
+ "bobot_faktor": {
+  "commit": 0.2,
+  "churn": 0.2,
+  "file": 0.15,
+  "pr": 0.2,
+  "kolaborasi": 0.1,
+  "lembar": 0.15
+ },
+ "groups": [
+  {
+   "kelompok": "Kelompok 1",
+   "judul": "Prediksi Permintaan Penyewaan Sepeda Per Jam (Bike Sharing Demand) Menggunakan Machine Learning dalam Kerangka Kerja MLOps Terintegrasi",
+   "repo": "fabiollacharissa/MLOPS-Kelompok01",
+   "url": "https://github.com/fabiollacharissa/MLOPS-Kelompok01",
+   "status": "ok",
+   "error": null,
+   "members": [
+    {
+     "nama": "Anadia Carana",
+     "nim": "123450019",
+     "login": "AnadiaCarana",
+     "alias": "AnadiaCarana",
+     "commits": 10,
+     "merges": 3,
+     "additions": 464,
+     "deletions": 39,
+     "churn": 503,
+     "files": 6,
+     "hari_aktif": 3,
+     "pr_dibuat": 5,
+     "pr_merged": 5,
+     "review": 5,
+     "konsistensi": 0.92,
+     "conventional": 80.0,
+     "tugas": "training-mlflow",
+     "pemenuhan": 0.8,
+     "shares": {
+      "commit": 0.37,
+      "churn": 0.386,
+      "file": 0.115,
+      "pr": 0.333,
+      "kolaborasi": 0.2,
+      "lembar": 0.248
+     },
+     "share": 0.292,
+     "faktor_mentah": 1.17,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Wulan Lumbantoruan",
+     "nim": "123450027",
+     "login": "wulanlumbantoruan",
+     "alias": "wulanlumbantoruan, wullannnlbn",
+     "commits": 8,
+     "merges": 5,
+     "additions": 387,
+     "deletions": 15,
+     "churn": 318,
+     "files": 14,
+     "hari_aktif": 1,
+     "pr_dibuat": 5,
+     "pr_merged": 5,
+     "review": 7,
+     "konsistensi": 0.95,
+     "conventional": 0.0,
+     "tugas": "data-dvc",
+     "pemenuhan": 0.875,
+     "shares": {
+      "commit": 0.296,
+      "churn": 0.262,
+      "file": 0.269,
+      "pr": 0.333,
+      "kolaborasi": 0.28,
+      "lembar": 0.271
+     },
+     "share": 0.287,
+     "faktor_mentah": 1.149,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Fabiolla Charissa Putri",
+     "nim": "123450035",
+     "login": "fabiollacharissa",
+     "alias": "Fabiolla Charissa Putri, fabiollacharissa",
+     "commits": 4,
+     "merges": 6,
+     "additions": 443,
+     "deletions": 0,
+     "churn": 443,
+     "files": 23,
+     "hari_aktif": 4,
+     "pr_dibuat": 2,
+     "pr_merged": 2,
+     "review": 10,
+     "konsistensi": 0.63,
+     "conventional": 0.0,
+     "tugas": "ci-monitoring",
+     "pemenuhan": 0.75,
+     "shares": {
+      "commit": 0.148,
+      "churn": 0.16,
+      "file": 0.442,
+      "pr": 0.133,
+      "kolaborasi": 0.4,
+      "lembar": 0.233
+     },
+     "share": 0.23,
+     "faktor_mentah": 0.918,
+     "faktor": 0.918
+    },
+    {
+     "nama": "Sarah Wasti",
+     "nim": "123450057",
+     "login": "sarahwasti",
+     "alias": "sarahwasti",
+     "commits": 5,
+     "merges": 1,
+     "additions": 328,
+     "deletions": 23,
+     "churn": 351,
+     "files": 9,
+     "hari_aktif": 4,
+     "pr_dibuat": 3,
+     "pr_merged": 3,
+     "review": 3,
+     "konsistensi": 0.662,
+     "conventional": 80.0,
+     "tugas": "api + deployment",
+     "pemenuhan": 0.8,
+     "shares": {
+      "commit": 0.185,
+      "churn": 0.193,
+      "file": 0.173,
+      "pr": 0.2,
+      "kolaborasi": 0.12,
+      "lembar": 0.248
+     },
+     "share": 0.191,
+     "faktor_mentah": 0.763,
+     "faktor": 0.763
+    }
+   ],
+   "default_branch": "main",
+   "stats": {
+    "branches": 6,
+    "commits": 42,
+    "commits_kerja": 27,
+    "commits_merge": 15,
+    "prs": 15,
+    "prs_merged": 15,
+    "first": "2026-12-02T16:12:53+00:00",
+    "last": "2026-12-13T13:42:32+00:00",
+    "span_days": 12,
+    "active_days": 6,
+    "max_gap": 5,
+    "ci": true,
+    "tests": true,
+    "ci_runs": 46,
+    "ci_success": 0.957,
+    "via_pr": 0.852,
+    "deadline": "2026-12-13T13:42:32+00:00",
+    "deadline_given": false
+   },
+   "keseriusan": {
+    "score": 87.3,
+    "components": [
+     {
+      "nama": "Keteraturan (hari aktif / rentang)",
+      "nilai": 1.0,
+      "bobot": 15,
+      "skor": 15.0,
+      "ket": "6 hari aktif dari 12 hari"
+     },
+     {
+      "nama": "Sebaran mingguan",
+      "nilai": 1.0,
+      "bobot": 10,
+      "skor": 10.0,
+      "ket": "2/2 minggu ada commit"
+     },
+     {
+      "nama": "Tidak menumpuk di 1 hari",
+      "nilai": 0.481,
+      "bobot": 10,
+      "skor": 4.81,
+      "ket": "hari tersibuk memuat 52% commit"
+     },
+     {
+      "nama": "Tidak kebut di 48 jam terakhir",
+      "nilai": 0.926,
+      "bobot": 10,
+      "skor": 9.26,
+      "ket": "7% commit di 48 jam sebelum deadline"
+     },
+     {
+      "nama": "Alur kerja branch + PR",
+      "nilai": 0.852,
+      "bobot": 15,
+      "skor": 12.78,
+      "ket": "85% commit di main masuk lewat PR (15/15 PR merged)"
+     },
+     {
+      "nama": "Code review pada PR",
+      "nilai": 0.733,
+      "bobot": 5,
+      "skor": 3.67,
+      "ket": "73% PR punya review"
+     },
+     {
+      "nama": "Seluruh anggota aktif & merata",
+      "nilai": 0.903,
+      "bobot": 15,
+      "skor": 13.54,
+      "ket": "100% anggota aktif, Gini commit 0.19"
+     },
+     {
+      "nama": "CI + tes otomatis",
+      "nilai": 0.986,
+      "bobot": 10,
+      "skor": 9.86,
+      "ket": "CI ada, tes ada, 46 run (sukses 96%)"
+     },
+     {
+      "nama": "Kualitas pesan commit",
+      "nilai": 0.838,
+      "bobot": 10,
+      "skor": 8.38,
+      "ket": "rata-rata kesesuaian 0.84"
+     }
+    ]
+   },
+   "kesesuaian": {
+    "mean": 0.838,
+    "labels": {
+     "Sesuai": 23,
+     "Sebagian sesuai": 2,
+     "Pesan generik": 1,
+     "Tidak sesuai": 1
+    },
+    "flagged": [
+     {
+      "sha": "304ae5f5",
+      "member": "fabiollacharissa",
+      "subject": "Initial project structure and MLOps configuration",
+      "label": "Sebagian sesuai",
+      "score": 0.52
+     },
+     {
+      "sha": "af715ddf",
+      "member": "fabiollacharissa",
+      "subject": "Add files via upload",
+      "label": "Pesan generik",
+      "score": 0.0
+     },
+     {
+      "sha": "08498a96",
+      "member": "sarahwasti",
+      "subject": "edit alur pengerjaan",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "9318ea6b",
+      "member": "sarahwasti",
+      "subject": "feat(deployment): add Docker Compose for API and MLflow",
+      "label": "Sebagian sesuai",
+      "score": 0.61
+     }
+    ]
+   },
+   "bobot": {
+    "commit": 0.2,
+    "churn": 0.2,
+    "file": 0.15,
+    "pr": 0.2,
+    "kolaborasi": 0.1,
+    "lembar": 0.15
+   },
+   "unmapped": [],
+   "daily": {
+    "dates": [
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13"
+    ],
+    "series": {
+     "AnadiaCarana": [
+      0,
+      1,
+      0,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "fabiollacharissa": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sarahwasti": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "wulanlumbantoruan": [
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "kelompok": "Kelompok 2",
+   "judul": "Membangun siklus MLOps end-to-end untuk memprediksi gagal bayar kartu kredit nasabah bulan berikutnya  menggunakan dataset Default of Credit Card Clients",
+   "repo": "juesiaprideliasaragih/mlops-kelompok-02",
+   "url": "https://github.com/juesiaprideliasaragih/mlops-kelompok-02",
+   "status": "ok",
+   "error": null,
+   "members": [
+    {
+     "nama": "Lutfia Aisyah Putri",
+     "nim": "123450074",
+     "login": "Lutfiaaisyah",
+     "alias": "Lutfia Aisyah Putri, Lutfiaaisyah",
+     "commits": 1,
+     "merges": 1,
+     "additions": 550,
+     "deletions": 0,
+     "churn": 550,
+     "files": 5,
+     "hari_aktif": 1,
+     "pr_dibuat": 1,
+     "pr_merged": 0,
+     "review": 1,
+     "konsistensi": 0.68,
+     "conventional": 100.0,
+     "tugas": "monitoring-drift",
+     "pemenuhan": 1.0,
+     "shares": {
+      "commit": 0.125,
+      "churn": 0.168,
+      "file": 0.03,
+      "pr": 0.0,
+      "kolaborasi": 0.167,
+      "lembar": 0.263
+     },
+     "share": 0.119,
+     "faktor_mentah": 0.477,
+     "faktor": 0.477
+    },
+    {
+     "nama": "Nayla Salsabila Fathianisa",
+     "nim": "123450082",
+     "login": "naylasalsabila15",
+     "alias": "Nayla Salsabila Fathianisa",
+     "commits": 1,
+     "merges": 1,
+     "additions": 1486,
+     "deletions": 0,
+     "churn": 698,
+     "files": 124,
+     "hari_aktif": 1,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 2,
+     "konsistensi": 0.981,
+     "conventional": 100.0,
+     "tugas": "mlflow-experiments",
+     "pemenuhan": 1.0,
+     "shares": {
+      "commit": 0.125,
+      "churn": 0.175,
+      "file": 0.743,
+      "pr": 0.333,
+      "kolaborasi": 0.333,
+      "lembar": 0.263
+     },
+     "share": 0.311,
+     "faktor_mentah": 1.243,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Juesi Apridelia Saragih",
+     "nim": "123450085",
+     "login": "juesiaprideliasaragih",
+     "alias": "juesiaprideliasaragih",
+     "commits": 5,
+     "merges": 1,
+     "additions": 793,
+     "deletions": 1,
+     "churn": 675,
+     "files": 29,
+     "hari_aktif": 3,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 2,
+     "konsistensi": 0.851,
+     "conventional": 80.0,
+     "tugas": "data-pipeline",
+     "pemenuhan": 0.8,
+     "shares": {
+      "commit": 0.625,
+      "churn": 0.486,
+      "file": 0.174,
+      "pr": 0.333,
+      "kolaborasi": 0.333,
+      "lembar": 0.211
+     },
+     "share": 0.38,
+     "faktor_mentah": 1.519,
+     "faktor": 1.0
+    },
+    {
+     "nama": "vany salsabila putri",
+     "nim": "123450022",
+     "login": "vanyysalsabila",
+     "alias": "Vany Salsabila Putri, vanyysalsabila",
+     "commits": 1,
+     "merges": 1,
+     "additions": 609,
+     "deletions": 0,
+     "churn": 609,
+     "files": 9,
+     "hari_aktif": 1,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 1,
+     "konsistensi": 0.8,
+     "conventional": 100.0,
+     "tugas": "serving-api",
+     "pemenuhan": 1.0,
+     "shares": {
+      "commit": 0.125,
+      "churn": 0.171,
+      "file": 0.054,
+      "pr": 0.333,
+      "kolaborasi": 0.167,
+      "lembar": 0.263
+     },
+     "share": 0.19,
+     "faktor_mentah": 0.76,
+     "faktor": 0.76
+    }
+   ],
+   "default_branch": "main",
+   "stats": {
+    "branches": 5,
+    "commits": 12,
+    "commits_kerja": 8,
+    "commits_merge": 4,
+    "prs": 4,
+    "prs_merged": 3,
+    "first": "2026-12-02T11:09:11+00:00",
+    "last": "2026-12-12T23:44:05+00:00",
+    "span_days": 11,
+    "active_days": 4,
+    "max_gap": 7,
+    "ci": true,
+    "tests": true,
+    "ci_runs": 4,
+    "ci_success": 0.75,
+    "via_pr": 0.571,
+    "deadline": "2026-12-12T23:44:05+00:00",
+    "deadline_given": false
+   },
+   "keseriusan": {
+    "score": 76.7,
+    "components": [
+     {
+      "nama": "Keteraturan (hari aktif / rentang)",
+      "nilai": 0.727,
+      "bobot": 15,
+      "skor": 10.91,
+      "ket": "4 hari aktif dari 11 hari"
+     },
+     {
+      "nama": "Sebaran mingguan",
+      "nilai": 1.0,
+      "bobot": 10,
+      "skor": 10.0,
+      "ket": "2/2 minggu ada commit"
+     },
+     {
+      "nama": "Tidak menumpuk di 1 hari",
+      "nilai": 0.625,
+      "bobot": 10,
+      "skor": 6.25,
+      "ket": "hari tersibuk memuat 38% commit"
+     },
+     {
+      "nama": "Tidak kebut di 48 jam terakhir",
+      "nilai": 0.625,
+      "bobot": 10,
+      "skor": 6.25,
+      "ket": "38% commit di 48 jam sebelum deadline"
+     },
+     {
+      "nama": "Alur kerja branch + PR",
+      "nilai": 0.571,
+      "bobot": 15,
+      "skor": 8.57,
+      "ket": "57% commit di main masuk lewat PR (3/4 PR merged)"
+     },
+     {
+      "nama": "Code review pada PR",
+      "nilai": 1.0,
+      "bobot": 5,
+      "skor": 5.0,
+      "ket": "100% PR punya review"
+     },
+     {
+      "nama": "Seluruh anggota aktif & merata",
+      "nilai": 0.812,
+      "bobot": 15,
+      "skor": 12.19,
+      "ket": "100% anggota aktif, Gini commit 0.38"
+     },
+     {
+      "nama": "CI + tes otomatis",
+      "nilai": 0.917,
+      "bobot": 10,
+      "skor": 9.17,
+      "ket": "CI ada, tes ada, 4 run (sukses 75%)"
+     },
+     {
+      "nama": "Kualitas pesan commit",
+      "nilai": 0.839,
+      "bobot": 10,
+      "skor": 8.39,
+      "ket": "rata-rata kesesuaian 0.84"
+     }
+    ]
+   },
+   "kesesuaian": {
+    "mean": 0.839,
+    "labels": {
+     "Sesuai": 6,
+     "Sebagian sesuai": 2
+    },
+    "flagged": [
+     {
+      "sha": "b55a7aae",
+      "member": "juesiaprideliasaragih",
+      "subject": "chore: setup initial repository structure, gitignore, and dvc",
+      "label": "Sebagian sesuai",
+      "score": 0.629
+     },
+     {
+      "sha": "39d00a90",
+      "member": "Lutfiaaisyah",
+      "subject": "feat(monitoring): add synthetic drift injection and prediction logger",
+      "label": "Sebagian sesuai",
+      "score": 0.68
+     }
+    ]
+   },
+   "bobot": {
+    "commit": 0.2,
+    "churn": 0.2,
+    "file": 0.15,
+    "pr": 0.2,
+    "kolaborasi": 0.1,
+    "lembar": 0.15
+   },
+   "unmapped": [],
+   "daily": {
+    "dates": [
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-12"
+    ],
+    "series": {
+     "Lutfiaaisyah": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "juesiaprideliasaragih": [
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "naylasalsabila15": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "vanyysalsabila": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "kelompok": "Kelompok 3",
+   "judul": "Prediksi Churn Pelanggan Telekomunikasi (Telco Customer Churn Prediction)",
+   "repo": "KMoex-HZ/mlops-kelompok-03",
+   "url": "https://github.com/KMoex-HZ/mlops-kelompok-03",
+   "status": "ok",
+   "error": null,
+   "members": [
+    {
+     "nama": "Devyna Sonya Palupi Sanjaya",
+     "nim": "123450007",
+     "login": "devynaass",
+     "alias": "Devyna Sonya Palupi Sanjaya, devynaaass",
+     "commits": 5,
+     "merges": 2,
+     "additions": 388,
+     "deletions": 0,
+     "churn": 388,
+     "files": 12,
+     "hari_aktif": 1,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 1,
+     "konsistensi": 0.813,
+     "conventional": 100.0,
+     "tugas": "data-pipeline",
+     "pemenuhan": 0.8,
+     "shares": {
+      "commit": 0.227,
+      "churn": 0.172,
+      "file": 0.214,
+      "pr": 0.167,
+      "kolaborasi": 0.333,
+      "lembar": 0.425
+     },
+     "share": 0.242,
+     "faktor_mentah": 0.969,
+     "faktor": 0.969
+    },
+    {
+     "nama": "Khairunnisa Maharani",
+     "nim": "123450071",
+     "login": "KMoex-HZ",
+     "alias": "KMoex-HZ, Khairunnisa Maharani",
+     "commits": 12,
+     "merges": 3,
+     "additions": 1812,
+     "deletions": 435,
+     "churn": 1556,
+     "files": 37,
+     "hari_aktif": 5,
+     "pr_dibuat": 3,
+     "pr_merged": 3,
+     "review": 2,
+     "konsistensi": 0.693,
+     "conventional": 75.0,
+     "tugas": "monitoring-retrain",
+     "pemenuhan": 0.25,
+     "shares": {
+      "commit": 0.545,
+      "churn": 0.567,
+      "file": 0.661,
+      "pr": 0.5,
+      "kolaborasi": 0.667,
+      "lembar": 0.133
+     },
+     "share": 0.508,
+     "faktor_mentah": 2.033,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Luthfia Laila Ramadhani",
+     "nim": "123450004",
+     "login": "itsluthfia",
+     "alias": "Luthfia Laila Ramadhani",
+     "commits": 3,
+     "merges": 0,
+     "additions": 441,
+     "deletions": 0,
+     "churn": 441,
+     "files": 3,
+     "hari_aktif": 1,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 0,
+     "konsistensi": 0.911,
+     "conventional": 100.0,
+     "tugas": "training-mlflow",
+     "pemenuhan": 0.333,
+     "shares": {
+      "commit": 0.136,
+      "churn": 0.162,
+      "file": 0.054,
+      "pr": 0.167,
+      "kolaborasi": 0.0,
+      "lembar": 0.177
+     },
+     "share": 0.128,
+     "faktor_mentah": 0.51,
+     "faktor": 0.51
+    },
+    {
+     "nama": "Fabio Banyu Cyto",
+     "nim": "123450104",
+     "login": "fabiobanyu",
+     "alias": "Fabio Banyu Cyto, fabiobanyu",
+     "commits": 2,
+     "merges": 1,
+     "additions": 151,
+     "deletions": 0,
+     "churn": 151,
+     "files": 4,
+     "hari_aktif": 1,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 0,
+     "konsistensi": 0.633,
+     "conventional": 100.0,
+     "tugas": "serving-docker",
+     "pemenuhan": 0.5,
+     "shares": {
+      "commit": 0.091,
+      "churn": 0.1,
+      "file": 0.071,
+      "pr": 0.167,
+      "kolaborasi": 0.0,
+      "lembar": 0.266
+     },
+     "share": 0.122,
+     "faktor_mentah": 0.488,
+     "faktor": 0.488
+    }
+   ],
+   "default_branch": "main",
+   "stats": {
+    "branches": 7,
+    "commits": 29,
+    "commits_kerja": 23,
+    "commits_merge": 6,
+    "prs": 6,
+    "prs_merged": 6,
+    "first": "2026-11-28T07:41:15+00:00",
+    "last": "2026-12-03T03:59:47+00:00",
+    "span_days": 6,
+    "active_days": 5,
+    "max_gap": 2,
+    "ci": true,
+    "tests": true,
+    "ci_runs": 34,
+    "ci_success": 0.971,
+    "via_pr": 0.739,
+    "deadline": "2026-12-03T03:59:47+00:00",
+    "deadline_given": false
+   },
+   "keseriusan": {
+    "score": 89.7,
+    "components": [
+     {
+      "nama": "Keteraturan (hari aktif / rentang)",
+      "nilai": 1.0,
+      "bobot": 15,
+      "skor": 15.0,
+      "ket": "5 hari aktif dari 6 hari"
+     },
+     {
+      "nama": "Sebaran mingguan",
+      "nilai": 2.0,
+      "bobot": 10,
+      "skor": 20.0,
+      "ket": "2/1 minggu ada commit"
+     },
+     {
+      "nama": "Tidak menumpuk di 1 hari",
+      "nilai": 0.652,
+      "bobot": 10,
+      "skor": 6.52,
+      "ket": "hari tersibuk memuat 35% commit"
+     },
+     {
+      "nama": "Tidak kebut di 48 jam terakhir",
+      "nilai": 0.652,
+      "bobot": 10,
+      "skor": 6.52,
+      "ket": "35% commit di 48 jam sebelum deadline"
+     },
+     {
+      "nama": "Alur kerja branch + PR",
+      "nilai": 0.739,
+      "bobot": 15,
+      "skor": 11.09,
+      "ket": "74% commit di main masuk lewat PR (6/6 PR merged)"
+     },
+     {
+      "nama": "Code review pada PR",
+      "nilai": 0.167,
+      "bobot": 5,
+      "skor": 0.83,
+      "ket": "17% PR punya review"
+     },
+     {
+      "nama": "Seluruh anggota aktif & merata",
+      "nilai": 0.818,
+      "bobot": 15,
+      "skor": 12.27,
+      "ket": "100% anggota aktif, Gini commit 0.36"
+     },
+     {
+      "nama": "CI + tes otomatis",
+      "nilai": 0.99,
+      "bobot": 10,
+      "skor": 9.9,
+      "ket": "CI ada, tes ada, 34 run (sukses 97%)"
+     },
+     {
+      "nama": "Kualitas pesan commit",
+      "nilai": 0.756,
+      "bobot": 10,
+      "skor": 7.56,
+      "ket": "rata-rata kesesuaian 0.76"
+     }
+    ]
+   },
+   "kesesuaian": {
+    "mean": 0.756,
+    "labels": {
+     "Sesuai": 19,
+     "Tidak sesuai": 2,
+     "Sebagian sesuai": 2
+    },
+    "flagged": [
+     {
+      "sha": "fb647f06",
+      "member": "KMoex-HZ",
+      "subject": "chore: initial commit",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "93e15ab4",
+      "member": "KMoex-HZ",
+      "subject": "chore: initial commit",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "ff19807f",
+      "member": "KMoex-HZ",
+      "subject": "chore: setup repo structure, dependencies, and CI pipeline",
+      "label": "Sebagian sesuai",
+      "score": 0.6
+     },
+     {
+      "sha": "fef275d1",
+      "member": "fabiobanyu",
+      "subject": "feat(docker): containerize FastAPI and MLflow (#3)",
+      "label": "Sebagian sesuai",
+      "score": 0.533
+     }
+    ]
+   },
+   "bobot": {
+    "commit": 0.2,
+    "churn": 0.2,
+    "file": 0.15,
+    "pr": 0.2,
+    "kolaborasi": 0.1,
+    "lembar": 0.15
+   },
+   "unmapped": [
+    {
+     "identitas": "kemasverii",
+     "nama_git": "kemasverii",
+     "commits": 1
+    }
+   ],
+   "daily": {
+    "dates": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "series": {
+     "kemasverii": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "KMoex-HZ": [
+      2,
+      3,
+      2,
+      4,
+      0,
+      1
+     ],
+     "devynaass": [
+      0,
+      5,
+      0,
+      0,
+      0,
+      0
+     ],
+     "fabiobanyu": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "itsluthfia": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "kelompok": "Kelompok 4",
+   "judul": "Prediksi Harga Rumah di DKI Jakarta Menggunakan Machine Learning dengan Implementasi MLOps",
+   "repo": "MLOps-Kelompok04/MLOps-Kelompok04-Rb",
+   "url": "https://github.com/MLOps-Kelompok04/MLOps-Kelompok04-Rb",
+   "status": "ok",
+   "error": null,
+   "members": [
+    {
+     "nama": "Aditya Taufiqurohman",
+     "nim": "123450032",
+     "login": "AdityaTq",
+     "alias": "AdityaTq",
+     "commits": 11,
+     "merges": 9,
+     "additions": 1050,
+     "deletions": 67,
+     "churn": 1117,
+     "files": 30,
+     "hari_aktif": 5,
+     "pr_dibuat": 4,
+     "pr_merged": 3,
+     "review": 6,
+     "konsistensi": 0.664,
+     "conventional": 0.0,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.478,
+      "churn": 0.497,
+      "file": 0.469,
+      "pr": 0.3,
+      "kolaborasi": 0.857,
+      "lembar": 0.25
+     },
+     "share": 0.449,
+     "faktor_mentah": 1.794,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Dharu Cahyoaji Sasongko",
+     "nim": "123450023",
+     "login": "DharuCahyoaji",
+     "alias": "Dharu, DharuCahyoaji",
+     "commits": 1,
+     "merges": 2,
+     "additions": 6,
+     "deletions": 0,
+     "churn": 6,
+     "files": 2,
+     "hari_aktif": 1,
+     "pr_dibuat": 2,
+     "pr_merged": 2,
+     "review": 0,
+     "konsistensi": 0.3,
+     "conventional": 0.0,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.043,
+      "churn": 0.024,
+      "file": 0.031,
+      "pr": 0.2,
+      "kolaborasi": 0.0,
+      "lembar": 0.25
+     },
+     "share": 0.096,
+     "faktor_mentah": 0.383,
+     "faktor": 0.383
+    },
+    {
+     "nama": "Refa Destiny Pranata",
+     "nim": "123450016",
+     "login": "refadestinypranata",
+     "alias": "refadestinypranata",
+     "commits": 5,
+     "merges": 3,
+     "additions": 782,
+     "deletions": 9,
+     "churn": 503,
+     "files": 20,
+     "hari_aktif": 4,
+     "pr_dibuat": 3,
+     "pr_merged": 3,
+     "review": 0,
+     "konsistensi": 0.602,
+     "conventional": 0.0,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.217,
+      "churn": 0.188,
+      "file": 0.312,
+      "pr": 0.3,
+      "kolaborasi": 0.0,
+      "lembar": 0.25
+     },
+     "share": 0.226,
+     "faktor_mentah": 0.902,
+     "faktor": 0.902
+    },
+    {
+     "nama": "Ridho Benedictus Togi Manik",
+     "nim": "123450060",
+     "login": "RIDHO269",
+     "alias": "RIDHO269",
+     "commits": 6,
+     "merges": 2,
+     "additions": 600,
+     "deletions": 107,
+     "churn": 707,
+     "files": 12,
+     "hari_aktif": 2,
+     "pr_dibuat": 2,
+     "pr_merged": 2,
+     "review": 1,
+     "konsistensi": 0.969,
+     "conventional": 0.0,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.261,
+      "churn": 0.291,
+      "file": 0.188,
+      "pr": 0.2,
+      "kolaborasi": 0.143,
+      "lembar": 0.25
+     },
+     "share": 0.23,
+     "faktor_mentah": 0.921,
+     "faktor": 0.921
+    }
+   ],
+   "default_branch": "main",
+   "stats": {
+    "branches": 5,
+    "commits": 39,
+    "commits_kerja": 23,
+    "commits_merge": 16,
+    "prs": 11,
+    "prs_merged": 10,
+    "first": "2026-12-01T09:10:36+00:00",
+    "last": "2026-12-10T05:48:42+00:00",
+    "span_days": 10,
+    "active_days": 7,
+    "max_gap": 3,
+    "ci": true,
+    "tests": true,
+    "ci_runs": 51,
+    "ci_success": 0.686,
+    "via_pr": 0.818,
+    "deadline": "2026-12-10T05:48:42+00:00",
+    "deadline_given": false
+   },
+   "keseriusan": {
+    "score": 78.5,
+    "components": [
+     {
+      "nama": "Keteraturan (hari aktif / rentang)",
+      "nilai": 1.0,
+      "bobot": 15,
+      "skor": 15.0,
+      "ket": "7 hari aktif dari 10 hari"
+     },
+     {
+      "nama": "Sebaran mingguan",
+      "nilai": 1.0,
+      "bobot": 10,
+      "skor": 10.0,
+      "ket": "2/2 minggu ada commit"
+     },
+     {
+      "nama": "Tidak menumpuk di 1 hari",
+      "nilai": 0.609,
+      "bobot": 10,
+      "skor": 6.09,
+      "ket": "hari tersibuk memuat 39% commit"
+     },
+     {
+      "nama": "Tidak kebut di 48 jam terakhir",
+      "nilai": 0.565,
+      "bobot": 10,
+      "skor": 5.65,
+      "ket": "43% commit di 48 jam sebelum deadline"
+     },
+     {
+      "nama": "Alur kerja branch + PR",
+      "nilai": 0.818,
+      "bobot": 15,
+      "skor": 12.27,
+      "ket": "82% commit di main masuk lewat PR (10/11 PR merged)"
+     },
+     {
+      "nama": "Code review pada PR",
+      "nilai": 0.182,
+      "bobot": 5,
+      "skor": 0.91,
+      "ket": "18% PR punya review"
+     },
+     {
+      "nama": "Seluruh anggota aktif & merata",
+      "nilai": 0.832,
+      "bobot": 15,
+      "skor": 12.47,
+      "ket": "100% anggota aktif, Gini commit 0.34"
+     },
+     {
+      "nama": "CI + tes otomatis",
+      "nilai": 0.895,
+      "bobot": 10,
+      "skor": 8.95,
+      "ket": "CI ada, tes ada, 51 run (sukses 69%)"
+     },
+     {
+      "nama": "Kualitas pesan commit",
+      "nilai": 0.714,
+      "bobot": 10,
+      "skor": 7.14,
+      "ket": "rata-rata kesesuaian 0.71"
+     }
+    ]
+   },
+   "kesesuaian": {
+    "mean": 0.714,
+    "labels": {
+     "Sesuai": 16,
+     "Tidak sesuai": 5,
+     "Pesan generik": 1,
+     "Sebagian sesuai": 1
+    },
+    "flagged": [
+     {
+      "sha": "7d990fbd",
+      "member": "AdityaTq",
+      "subject": "Initial commit",
+      "label": "Pesan generik",
+      "score": 0.0
+     },
+     {
+      "sha": "9000b000",
+      "member": "AdityaTq",
+      "subject": "Tambah kerangka awal repo",
+      "label": "Tidak sesuai",
+      "score": 0.04
+     },
+     {
+      "sha": "3b306400",
+      "member": "refadestinypranata",
+      "subject": "Perbaiki bagian dataset dan simulasi",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "1c918339",
+      "member": "DharuCahyoaji",
+      "subject": "Update Bagian 5 - Arsitektur Pipeline",
+      "label": "Tidak sesuai",
+      "score": 0.3
+     },
+     {
+      "sha": "799f416f",
+      "member": "AdityaTq",
+      "subject": "Siapkan paket src dan konfigurasi pytest",
+      "label": "Sebagian sesuai",
+      "score": 0.6
+     },
+     {
+      "sha": "d8b59d96",
+      "member": "refadestinypranata",
+      "subject": "Samakan src/__init__.py dan catat jumlah baris hasil cleaning",
+      "label": "Tidak sesuai",
+      "score": 0.3
+     },
+     {
+      "sha": "81fd4fd7",
+      "member": "AdityaTq",
+      "subject": "Perbaiki penyelesaian konflik",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     }
+    ]
+   },
+   "bobot": {
+    "commit": 0.2,
+    "churn": 0.2,
+    "file": 0.15,
+    "pr": 0.2,
+    "kolaborasi": 0.1,
+    "lembar": 0.15
+   },
+   "unmapped": [],
+   "daily": {
+    "dates": [
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10"
+    ],
+    "series": {
+     "AdityaTq": [
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      2
+     ],
+     "DharuCahyoaji": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "RIDHO269": [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "refadestinypranata": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "kelompok": "Kelompok 5",
+   "judul": "Pengembangan Sistem Prediksi Hasil Pertandingan Sepak Bola Berbasis Machine Learning dengan Implementasi MLOps untuk Monitoring dan Retraining Model",
+   "repo": "JARS-17/kel5-football-match-mlops",
+   "url": "https://github.com/JARS-17/kel5-football-match-mlops",
+   "status": "ok",
+   "error": null,
+   "members": [
+    {
+     "nama": "Ginda Fajar Riadi Marpaung",
+     "nim": "123450103",
+     "login": "JARS-17",
+     "alias": "Fajar Marpaung, JARS-17, jars-17",
+     "commits": 2,
+     "merges": 2,
+     "additions": 2552,
+     "deletions": 199,
+     "churn": 2673,
+     "files": 37,
+     "hari_aktif": 2,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 1,
+     "konsistensi": 0.407,
+     "conventional": 100.0,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.061,
+      "churn": 0.136,
+      "file": 0.42,
+      "pr": 0.125,
+      "kolaborasi": 0.25,
+      "lembar": 0.25
+     },
+     "share": 0.19,
+     "faktor_mentah": 0.759,
+     "faktor": 0.759
+    },
+    {
+     "nama": "Ali Aristo Muthahhari Parisi",
+     "nim": "123450088",
+     "login": "AliAristoMuthahhariParisi",
+     "alias": "AliAristoMuthahhariParisi",
+     "commits": 4,
+     "merges": 0,
+     "additions": 5908,
+     "deletions": 69,
+     "churn": 191,
+     "files": 8,
+     "hari_aktif": 2,
+     "pr_dibuat": 2,
+     "pr_merged": 2,
+     "review": 0,
+     "konsistensi": 0.835,
+     "conventional": 75.0,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.121,
+      "churn": 0.057,
+      "file": 0.091,
+      "pr": 0.25,
+      "kolaborasi": 0.0,
+      "lembar": 0.25
+     },
+     "share": 0.137,
+     "faktor_mentah": 0.547,
+     "faktor": 0.547
+    },
+    {
+     "nama": "Razin Hafid Hamdi",
+     "nim": "123450096",
+     "login": "Razin907",
+     "alias": "Razin, Razin Hafid Hamdi, Razin907",
+     "commits": 17,
+     "merges": 12,
+     "additions": 820,
+     "deletions": 206,
+     "churn": 1021,
+     "files": 18,
+     "hari_aktif": 5,
+     "pr_dibuat": 5,
+     "pr_merged": 4,
+     "review": 3,
+     "konsistensi": 0.691,
+     "conventional": 76.5,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.515,
+      "churn": 0.502,
+      "file": 0.205,
+      "pr": 0.5,
+      "kolaborasi": 0.75,
+      "lembar": 0.25
+     },
+     "share": 0.447,
+     "faktor_mentah": 1.786,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Muhammad Hanif Dzaky",
+     "nim": "123450064",
+     "login": "MuhammadHanifDzaky",
+     "alias": "MuhammadHanifDzaky",
+     "commits": 10,
+     "merges": 0,
+     "additions": 1617,
+     "deletions": 4390,
+     "churn": 1567,
+     "files": 25,
+     "hari_aktif": 2,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 0,
+     "konsistensi": 0.653,
+     "conventional": 90.0,
+     "tugas": "",
+     "pemenuhan": null,
+     "shares": {
+      "commit": 0.303,
+      "churn": 0.306,
+      "file": 0.284,
+      "pr": 0.125,
+      "kolaborasi": 0.0,
+      "lembar": 0.25
+     },
+     "share": 0.227,
+     "faktor_mentah": 0.908,
+     "faktor": 0.908
+    }
+   ],
+   "default_branch": "main",
+   "stats": {
+    "branches": 5,
+    "commits": 47,
+    "commits_kerja": 33,
+    "commits_merge": 14,
+    "prs": 9,
+    "prs_merged": 8,
+    "first": "2026-12-02T15:59:13+00:00",
+    "last": "2026-12-18T17:27:29+00:00",
+    "span_days": 17,
+    "active_days": 7,
+    "max_gap": 6,
+    "ci": true,
+    "tests": true,
+    "ci_runs": 41,
+    "ci_success": 0.537,
+    "via_pr": 0.935,
+    "deadline": "2026-12-18T17:27:29+00:00",
+    "deadline_given": false
+   },
+   "keseriusan": {
+    "score": 77.3,
+    "components": [
+     {
+      "nama": "Keteraturan (hari aktif / rentang)",
+      "nilai": 0.824,
+      "bobot": 15,
+      "skor": 12.35,
+      "ket": "7 hari aktif dari 17 hari"
+     },
+     {
+      "nama": "Sebaran mingguan",
+      "nilai": 1.0,
+      "bobot": 10,
+      "skor": 10.0,
+      "ket": "3/3 minggu ada commit"
+     },
+     {
+      "nama": "Tidak menumpuk di 1 hari",
+      "nilai": 0.697,
+      "bobot": 10,
+      "skor": 6.97,
+      "ket": "hari tersibuk memuat 30% commit"
+     },
+     {
+      "nama": "Tidak kebut di 48 jam terakhir",
+      "nilai": 0.606,
+      "bobot": 10,
+      "skor": 6.06,
+      "ket": "39% commit di 48 jam sebelum deadline"
+     },
+     {
+      "nama": "Alur kerja branch + PR",
+      "nilai": 0.935,
+      "bobot": 15,
+      "skor": 14.03,
+      "ket": "94% commit di main masuk lewat PR (8/9 PR merged)"
+     },
+     {
+      "nama": "Code review pada PR",
+      "nilai": 0.111,
+      "bobot": 5,
+      "skor": 0.56,
+      "ket": "11% PR punya review"
+     },
+     {
+      "nama": "Seluruh anggota aktif & merata",
+      "nilai": 0.807,
+      "bobot": 15,
+      "skor": 12.1,
+      "ket": "100% anggota aktif, Gini commit 0.39"
+     },
+     {
+      "nama": "CI + tes otomatis",
+      "nilai": 0.846,
+      "bobot": 10,
+      "skor": 8.46,
+      "ket": "CI ada, tes ada, 41 run (sukses 54%)"
+     },
+     {
+      "nama": "Kualitas pesan commit",
+      "nilai": 0.68,
+      "bobot": 10,
+      "skor": 6.8,
+      "ket": "rata-rata kesesuaian 0.68"
+     }
+    ]
+   },
+   "kesesuaian": {
+    "mean": 0.68,
+    "labels": {
+     "Sesuai": 23,
+     "Sebagian sesuai": 5,
+     "Tidak sesuai": 4,
+     "Pesan generik": 1
+    },
+    "flagged": [
+     {
+      "sha": "dcb0ec87",
+      "member": "JARS-17",
+      "subject": "feat: initialize football-match-mlops project structure",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "18cec781",
+      "member": "MuhammadHanifDzaky",
+      "subject": "Add files via upload",
+      "label": "Pesan generik",
+      "score": 0.0
+     },
+     {
+      "sha": "95fa37d0",
+      "member": "Razin907",
+      "subject": "style(lint): rapikan kode agar lolos pemeriksaan Ruff",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "0b1ec835",
+      "member": "Razin907",
+      "subject": "test: configure project imports for pytest",
+      "label": "Sebagian sesuai",
+      "score": 0.6
+     },
+     {
+      "sha": "499b8e1b",
+      "member": "Razin907",
+      "subject": "Fix reported Ruff failures",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "797bc64d",
+      "member": "Razin907",
+      "subject": "Fix smoke pipeline sample input path",
+      "label": "Sebagian sesuai",
+      "score": 0.6
+     },
+     {
+      "sha": "20d456f8",
+      "member": "Razin907",
+      "subject": "Merge branch '123450096' of https://github.com/JARS-17/kel5-football-match-mlops into 123450096",
+      "label": "Sebagian sesuai",
+      "score": 0.6
+     },
+     {
+      "sha": "385f41f3",
+      "member": "Razin907",
+      "subject": "Fix feature builder handling of empty split paths",
+      "label": "Sebagian sesuai",
+      "score": 0.5
+     },
+     {
+      "sha": "25439bfb",
+      "member": "MuhammadHanifDzaky",
+      "subject": "feat: implement model monitoring pipeline",
+      "label": "Sebagian sesuai",
+      "score": 0.629
+     },
+     {
+      "sha": "959d5f95",
+      "member": "MuhammadHanifDzaky",
+      "subject": "fix: pin pandas below version 3 for evidently compatibility",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     }
+    ]
+   },
+   "bobot": {
+    "commit": 0.2,
+    "churn": 0.2,
+    "file": 0.15,
+    "pr": 0.2,
+    "kolaborasi": 0.1,
+    "lembar": 0.15
+   },
+   "unmapped": [],
+   "daily": {
+    "dates": [
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16",
+     "2026-12-17",
+     "2026-12-18"
+    ],
+    "series": {
+     "AliAristoMuthahhariParisi": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+     ],
+     "JARS-17": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "MuhammadHanifDzaky": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+     ],
+     "Razin907": [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      4,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "kelompok": "Kelompok 6",
+   "judul": "Implementasi Siklus MLOps End-to-End untuk Prediksi Risiko Diabetes pada Pasien",
+   "repo": "FathyaIntami/Tugas-Besar-MLOPS-Kelompok-6-RB",
+   "url": "https://github.com/FathyaIntami/Tugas-Besar-MLOPS-Kelompok-6-RB",
+   "status": "ok",
+   "error": null,
+   "members": [
+    {
+     "nama": "Haikal Fransisko",
+     "nim": "123450106",
+     "login": "Haikal-Fransisko-Simbolon",
+     "alias": "",
+     "commits": 0,
+     "merges": 0,
+     "additions": 0,
+     "deletions": 0,
+     "churn": 0,
+     "files": 0,
+     "hari_aktif": 0,
+     "pr_dibuat": 0,
+     "pr_merged": 0,
+     "review": 0,
+     "konsistensi": null,
+     "conventional": null,
+     "tugas": "",
+     "pemenuhan": 0.0,
+     "shares": {
+      "commit": 0.0,
+      "churn": 0.0,
+      "file": 0.0,
+      "pr": 0.0,
+      "kolaborasi": 0.0,
+      "lembar": 0.0
+     },
+     "share": 0.0,
+     "faktor_mentah": 0.0,
+     "faktor": 0.0
+    },
+    {
+     "nama": "Hanifah Inaya Sani",
+     "nim": "123450123",
+     "login": "hanifahinayasani",
+     "alias": "Hanifah Inaya Sani, hanifahinayasani",
+     "commits": 5,
+     "merges": 1,
+     "additions": 3148,
+     "deletions": 26,
+     "churn": 1330,
+     "files": 11,
+     "hari_aktif": 2,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 0,
+     "konsistensi": 0.2,
+     "conventional": 0.0,
+     "tugas": "monitoring-and-docs",
+     "pemenuhan": 1.0,
+     "shares": {
+      "commit": 0.227,
+      "churn": 0.248,
+      "file": 0.367,
+      "pr": 0.2,
+      "kolaborasi": 0.333,
+      "lembar": 0.469
+     },
+     "share": 0.294,
+     "faktor_mentah": 1.175,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Cindy Laura Manik",
+     "nim": "123450112",
+     "login": "CindyLauraManik",
+     "alias": "CINDY LAURA MANIK, Cindy Laura Manik",
+     "commits": 2,
+     "merges": 2,
+     "additions": 428,
+     "deletions": 5,
+     "churn": 348,
+     "files": 7,
+     "hari_aktif": 2,
+     "pr_dibuat": 2,
+     "pr_merged": 2,
+     "review": 0,
+     "konsistensi": 0.85,
+     "conventional": 100.0,
+     "tugas": "k1-data-management + model-training",
+     "pemenuhan": 1.0,
+     "shares": {
+      "commit": 0.091,
+      "churn": 0.115,
+      "file": 0.233,
+      "pr": 0.4,
+      "kolaborasi": 0.333,
+      "lembar": 0.469
+     },
+     "share": 0.26,
+     "faktor_mentah": 1.039,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Fathya Intami Gusda",
+     "nim": "123450095",
+     "login": "FathyaIntami",
+     "alias": "Fathya Intami Gusda, FathyaIntami",
+     "commits": 15,
+     "merges": 3,
+     "additions": 505,
+     "deletions": 317,
+     "churn": 822,
+     "files": 12,
+     "hari_aktif": 3,
+     "pr_dibuat": 2,
+     "pr_merged": 2,
+     "review": 0,
+     "konsistensi": 0.804,
+     "conventional": 46.7,
+     "tugas": "data-preparation",
+     "pemenuhan": 0.133,
+     "shares": {
+      "commit": 0.682,
+      "churn": 0.638,
+      "file": 0.4,
+      "pr": 0.4,
+      "kolaborasi": 0.333,
+      "lembar": 0.062
+     },
+     "share": 0.447,
+     "faktor_mentah": 1.786,
+     "faktor": 1.0
+    }
+   ],
+   "default_branch": "main",
+   "stats": {
+    "branches": 6,
+    "commits": 28,
+    "commits_kerja": 22,
+    "commits_merge": 6,
+    "prs": 5,
+    "prs_merged": 5,
+    "first": "2026-12-02T03:10:31+00:00",
+    "last": "2026-12-16T10:05:49+00:00",
+    "span_days": 15,
+    "active_days": 3,
+    "max_gap": 13,
+    "ci": false,
+    "tests": true,
+    "ci_runs": 0,
+    "ci_success": 0.0,
+    "via_pr": 0.368,
+    "deadline": "2026-12-16T10:05:49+00:00",
+    "deadline_given": false
+   },
+   "keseriusan": {
+    "score": 49.1,
+    "components": [
+     {
+      "nama": "Keteraturan (hari aktif / rentang)",
+      "nilai": 0.4,
+      "bobot": 15,
+      "skor": 6.0,
+      "ket": "3 hari aktif dari 15 hari"
+     },
+     {
+      "nama": "Sebaran mingguan",
+      "nilai": 0.667,
+      "bobot": 10,
+      "skor": 6.67,
+      "ket": "2/3 minggu ada commit"
+     },
+     {
+      "nama": "Tidak menumpuk di 1 hari",
+      "nilai": 0.455,
+      "bobot": 10,
+      "skor": 4.55,
+      "ket": "hari tersibuk memuat 55% commit"
+     },
+     {
+      "nama": "Tidak kebut di 48 jam terakhir",
+      "nilai": 0.727,
+      "bobot": 10,
+      "skor": 7.27,
+      "ket": "27% commit di 48 jam sebelum deadline"
+     },
+     {
+      "nama": "Alur kerja branch + PR",
+      "nilai": 0.368,
+      "bobot": 15,
+      "skor": 5.53,
+      "ket": "37% commit di main masuk lewat PR (5/5 PR merged)"
+     },
+     {
+      "nama": "Code review pada PR",
+      "nilai": 0.0,
+      "bobot": 5,
+      "skor": 0.0,
+      "ket": "0% PR punya review"
+     },
+     {
+      "nama": "Seluruh anggota aktif & merata",
+      "nilai": 0.602,
+      "bobot": 15,
+      "skor": 9.03,
+      "ket": "75% anggota aktif, Gini commit 0.55"
+     },
+     {
+      "nama": "CI + tes otomatis",
+      "nilai": 0.333,
+      "bobot": 10,
+      "skor": 3.33,
+      "ket": "CI tidak ada, tes ada, 0 run (sukses 0%)"
+     },
+     {
+      "nama": "Kualitas pesan commit",
+      "nilai": 0.671,
+      "bobot": 10,
+      "skor": 6.71,
+      "ket": "rata-rata kesesuaian 0.67"
+     }
+    ]
+   },
+   "kesesuaian": {
+    "mean": 0.671,
+    "labels": {
+     "Sesuai": 15,
+     "Tidak sesuai": 4,
+     "Pesan generik": 2,
+     "Sebagian sesuai": 1
+    },
+    "flagged": [
+     {
+      "sha": "2ab21527",
+      "member": "FathyaIntami",
+      "subject": "update",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "35c5790f",
+      "member": "FathyaIntami",
+      "subject": "model",
+      "label": "Sebagian sesuai",
+      "score": 0.6
+     },
+     {
+      "sha": "e8a03658",
+      "member": "FathyaIntami",
+      "subject": "update",
+      "label": "Pesan generik",
+      "score": 0.0
+     },
+     {
+      "sha": "73db6a56",
+      "member": "hanifahinayasani",
+      "subject": "akhirrnyaaa kelar derrr",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "01b660d4",
+      "member": "hanifahinayasani",
+      "subject": "Hanifah Inaya Sani - 123450123",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     },
+     {
+      "sha": "89c64eff",
+      "member": "hanifahinayasani",
+      "subject": "hadeuhhhh",
+      "label": "Pesan generik",
+      "score": 0.0
+     },
+     {
+      "sha": "c8cedc63",
+      "member": "hanifahinayasani",
+      "subject": "Hanifah Inaya Sani - 123450123",
+      "label": "Tidak sesuai",
+      "score": 0.0
+     }
+    ]
+   },
+   "bobot": {
+    "commit": 0.2,
+    "churn": 0.2,
+    "file": 0.15,
+    "pr": 0.2,
+    "kolaborasi": 0.1,
+    "lembar": 0.15
+   },
+   "unmapped": [],
+   "daily": {
+    "dates": [
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09",
+     "2026-12-10",
+     "2026-12-11",
+     "2026-12-12",
+     "2026-12-13",
+     "2026-12-14",
+     "2026-12-15",
+     "2026-12-16"
+    ],
+    "series": {
+     "CindyLauraManik": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "FathyaIntami": [
+      11,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "hanifahinayasani": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "kelompok": "Kelompok 7",
+   "judul": "Prediksi Hari Ramai Streaming Spotify: klasifikasi apakah streams lagu artis esok hari tergolong ramai atau sepi  dengan penerapan siklus MLOps end-to-end.",
+   "repo": "hitdaza/MLops-Kelompok-7",
+   "url": "https://github.com/hitdaza/MLops-Kelompok-7",
+   "status": "ok",
+   "error": null,
+   "members": [
+    {
+     "nama": "David Boby C. Nainggolan",
+     "nim": "122450048",
+     "login": "hitdaza",
+     "alias": "David Boby C Nainggolan, David Boby C. Nainggolan",
+     "commits": 14,
+     "merges": 4,
+     "additions": 1613,
+     "deletions": 132,
+     "churn": 1630,
+     "files": 41,
+     "hari_aktif": 5,
+     "pr_dibuat": 5,
+     "pr_merged": 5,
+     "review": 0,
+     "konsistensi": 0.888,
+     "conventional": 71.4,
+     "tugas": "data-experiment",
+     "pemenuhan": 0.286,
+     "shares": {
+      "commit": 0.609,
+      "churn": 0.579,
+      "file": 0.621,
+      "pr": 0.625,
+      "kolaborasi": 0.0,
+      "lembar": 0.199
+     },
+     "share": 0.486,
+     "faktor_mentah": 1.457,
+     "faktor": 1.0
+    },
+    {
+     "nama": "Kevin Antoni Junior",
+     "nim": "123450109",
+     "login": "kevin123450109",
+     "alias": "KEVIN ANTONI, kevin123450109",
+     "commits": 4,
+     "merges": 6,
+     "additions": 3089,
+     "deletions": 0,
+     "churn": 1463,
+     "files": 17,
+     "hari_aktif": 1,
+     "pr_dibuat": 2,
+     "pr_merged": 2,
+     "review": 4,
+     "konsistensi": 0.717,
+     "conventional": 100.0,
+     "tugas": "monitoring-retrain",
+     "pemenuhan": 0.75,
+     "shares": {
+      "commit": 0.174,
+      "churn": 0.254,
+      "file": 0.258,
+      "pr": 0.25,
+      "kolaborasi": 0.8,
+      "lembar": 0.522
+     },
+     "share": 0.333,
+     "faktor_mentah": 0.998,
+     "faktor": 0.998
+    },
+    {
+     "nama": "Mia Al Musdari",
+     "nim": "123450068",
+     "login": "Miaalmusdari01",
+     "alias": "MiaAlmusdari01, Miaalmusdari01",
+     "commits": 5,
+     "merges": 2,
+     "additions": 388,
+     "deletions": 61,
+     "churn": 433,
+     "files": 8,
+     "hari_aktif": 1,
+     "pr_dibuat": 1,
+     "pr_merged": 1,
+     "review": 1,
+     "konsistensi": 0.953,
+     "conventional": 100.0,
+     "tugas": "serving-cicd",
+     "pemenuhan": 0.4,
+     "shares": {
+      "commit": 0.217,
+      "churn": 0.166,
+      "file": 0.121,
+      "pr": 0.125,
+      "kolaborasi": 0.2,
+      "lembar": 0.279
+     },
+     "share": 0.182,
+     "faktor_mentah": 0.545,
+     "faktor": 0.545
+    }
+   ],
+   "default_branch": "main",
+   "stats": {
+    "branches": 5,
+    "commits": 35,
+    "commits_kerja": 23,
+    "commits_merge": 12,
+    "prs": 8,
+    "prs_merged": 8,
+    "first": "2026-11-28T15:11:32+00:00",
+    "last": "2026-12-09T19:39:54+00:00",
+    "span_days": 12,
+    "active_days": 5,
+    "max_gap": 5,
+    "ci": true,
+    "tests": true,
+    "ci_runs": 44,
+    "ci_success": 0.977,
+    "via_pr": 0.783,
+    "deadline": "2026-12-09T19:39:54+00:00",
+    "deadline_given": false
+   },
+   "keseriusan": {
+    "score": 79.8,
+    "components": [
+     {
+      "nama": "Keteraturan (hari aktif / rentang)",
+      "nilai": 0.833,
+      "bobot": 15,
+      "skor": 12.5,
+      "ket": "5 hari aktif dari 12 hari"
+     },
+     {
+      "nama": "Sebaran mingguan",
+      "nilai": 1.5,
+      "bobot": 10,
+      "skor": 15.0,
+      "ket": "3/2 minggu ada commit"
+     },
+     {
+      "nama": "Tidak menumpuk di 1 hari",
+      "nilai": 0.478,
+      "bobot": 10,
+      "skor": 4.78,
+      "ket": "hari tersibuk memuat 52% commit"
+     },
+     {
+      "nama": "Tidak kebut di 48 jam terakhir",
+      "nilai": 0.435,
+      "bobot": 10,
+      "skor": 4.35,
+      "ket": "57% commit di 48 jam sebelum deadline"
+     },
+     {
+      "nama": "Alur kerja branch + PR",
+      "nilai": 0.783,
+      "bobot": 15,
+      "skor": 11.74,
+      "ket": "78% commit di main masuk lewat PR (8/8 PR merged)"
+     },
+     {
+      "nama": "Code review pada PR",
+      "nilai": 0.0,
+      "bobot": 5,
+      "skor": 0.0,
+      "ket": "0% PR punya review"
+     },
+     {
+      "nama": "Seluruh anggota aktif & merata",
+      "nilai": 0.855,
+      "bobot": 15,
+      "skor": 12.83,
+      "ket": "100% anggota aktif, Gini commit 0.29"
+     },
+     {
+      "nama": "CI + tes otomatis",
+      "nilai": 0.992,
+      "bobot": 10,
+      "skor": 9.92,
+      "ket": "CI ada, tes ada, 44 run (sukses 98%)"
+     },
+     {
+      "nama": "Kualitas pesan commit",
+      "nilai": 0.872,
+      "bobot": 10,
+      "skor": 8.72,
+      "ket": "rata-rata kesesuaian 0.87"
+     }
+    ]
+   },
+   "kesesuaian": {
+    "mean": 0.872,
+    "labels": {
+     "Sesuai": 21,
+     "Sebagian sesuai": 2
+    },
+    "flagged": [
+     {
+      "sha": "c2ea3e10",
+      "member": "hitdaza",
+      "subject": "chore: hapus .env.example",
+      "label": "Sebagian sesuai",
+      "score": 0.6
+     },
+     {
+      "sha": "bd974763",
+      "member": "kevin123450109",
+      "subject": "feat: tambah retraining v2 dan perbandingan holdout v1 vs v2",
+      "label": "Sebagian sesuai",
+      "score": 0.5
+     }
+    ]
+   },
+   "bobot": {
+    "commit": 0.2,
+    "churn": 0.2,
+    "file": 0.15,
+    "pr": 0.2,
+    "kolaborasi": 0.1,
+    "lembar": 0.15
+   },
+   "unmapped": [],
+   "daily": {
+    "dates": [
+     "2026-11-28",
+     "2026-11-29",
+     "2026-11-30",
+     "2026-12-01",
+     "2026-12-02",
+     "2026-12-03",
+     "2026-12-04",
+     "2026-12-05",
+     "2026-12-06",
+     "2026-12-07",
+     "2026-12-08",
+     "2026-12-09"
+    ],
+    "series": {
+     "Miaalmusdari01": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+     ],
+     "hitdaza": [
+      1,
+      3,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3
+     ],
+     "kevin123450109": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+     ]
+    }
+   }
+  }
+ ]
+}

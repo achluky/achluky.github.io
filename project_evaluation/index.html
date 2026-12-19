@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Proyek MLOps - Ringkasan Repositori Kelompok</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../stylesheets/portfolio.css">
+    <style>
+        .viz-root {
+            --surface-1: #ffffff;
+            --text-primary: #1b1a17;
+            --text-secondary: #78715f;
+            --grid: #ece5d6;
+            --series-1: #257de0;
+            --series-2: #f47230;
+            --series-3: #00b894;
+            --series-4: #f2a600;
+            --series-5: #ee7fac;
+            --good: #1f7a3a; --warn: #a86b00; --bad: #b3261e;
+        }
+        .wrapper.viz-root { max-width: 1240px; }
+        .ev-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 22px 0 30px; }
+        .ev-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+        .ev-kpi .v { font-family: var(--serif); font-size: 1.9rem; color: var(--ink); line-height: 1.1; }
+        .ev-kpi .l { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+        .ev-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 22px; }
+        .ev-card h3 { font-family: var(--serif); font-weight: 600; margin: 0 0 4px; font-size: 1.35rem; }
+        .ev-sub { color: var(--muted); font-size: .88rem; margin: 0 0 14px; }
+        .ev-table-wrap { overflow-x: auto; }
+        table.ev { width: 100%; border-collapse: collapse; font-size: .86rem; }
+        table.ev th, table.ev td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+        table.ev th { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+        table.ev th.sortable { cursor: pointer; user-select: none; }
+        table.ev th.sortable:hover { color: var(--accent); }
+        table.ev td.num, table.ev th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        table.ev tr.clickable { cursor: pointer; }
+        table.ev tr.clickable:hover td { background: var(--accent-soft); }
+        table.ev.tight th, table.ev.tight td { padding: 8px 6px; }
+        .wrap-cell { white-space: normal !important; min-width: 260px; max-width: 420px; }
+        .bar { display: inline-flex; align-items: center; gap: 8px; }
+        .bar .track { display: block; flex: none; width: 70px; height: 8px; background: var(--paper-alt); border-radius: 4px; overflow: hidden; }
+        .bar .fill { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+        .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600; border: 1px solid currentColor; }
+        .pill.good { color: var(--good); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); }
+        .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+        .ev-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+        .ev-controls select, .ev-controls input { font: inherit; font-size: .9rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+        .ev-controls input { flex: 1; min-width: 200px; }
+        .ev-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        @media (max-width: 860px) { .ev-grid2 { grid-template-columns: 1fr; } }
+        .ev-h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; font-weight: 600; }
+        .comp-row { display: grid; grid-template-columns: 1fr 80px 52px; gap: 10px; align-items: center; font-size: .84rem; padding: 4px 0; }
+        .comp-row .ket { color: var(--muted); font-size: .76rem; grid-column: 1 / -1; margin-top: -4px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+        .chip { font-size: .76rem; background: var(--paper-alt); border-radius: 999px; padding: 3px 10px; color: var(--ink-soft); }
+        .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: var(--ink-soft); margin-top: 6px; }
+        .chart-box { position: relative; }
+        .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: .76rem; padding: 7px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transition: opacity .1s; z-index: 5; }
+        .tip b { font-weight: 600; }
+        .note { background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; font-size: .85rem; color: var(--accent-deep); margin: 12px 0; }
+        .err { color: var(--bad); font-weight: 500; }
+        .method p, .method li { font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
+        details.flag summary { cursor: pointer; font-size: .85rem; color: var(--accent); margin-top: 10px; }
+        .score-big { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
+        .group-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="wrapper viz-root">
+    <nav class="site-nav">
+        <a class="brand" href="../index.html">
+            <span class="brand-mark">ALR</span>
+            <span class="brand-name">Ahmad Luky Ramdani</span>
+        </a>
+        <div class="links">
+            <a href="../index.html">Home</a>
+            <a class="active" href="../teaching.html">Teaching</a>
+            <a href="https://scholar.google.com/citations?user=gjOzo9MAAAAJ&hl=en">Publications</a>
+        </div>
+    </nav>
+
+    <div class="course-page-head">
+        <p class="eyebrow">Evaluasi Proyek &middot; <span id="mk"></span></p>
+        <h1 class="name">Ringkasan Evaluasi Repositori Kelompok</h1>
+        <p class="bio">Penilaian berbasis riwayat GitHub: jumlah commit per kontributor, keseriusan &amp; intensitas pengerjaan,
+            kesesuaian pesan commit dengan file yang diubah, dan faktor kontribusi tiap anggota.
+            <span id="gen" style="color:var(--muted)"></span></p>
+    </div>
+
+    <div class="ev-kpis" id="kpis"></div>
+
+    <div class="ev-card">
+        <h3>Rekap per kelompok</h3>
+        <p class="ev-sub">Klik judul kolom untuk mengurutkan; klik baris untuk melompat ke rincian kelompok.</p>
+        <div class="ev-table-wrap"><table class="ev" id="overview"></table></div>
+    </div>
+
+    <div class="ev-card">
+        <h3>Faktor kontribusi seluruh mahasiswa</h3>
+        <p class="ev-sub">Nilai individu yang disarankan = nilai kelompok &times; faktor kontribusi.</p>
+        <div class="ev-controls">
+            <select id="f-group"><option value="">Semua kelompok</option></select>
+            <input id="f-search" type="search" placeholder="Cari nama, NIM, atau akun GitHub…">
+        </div>
+        <div class="ev-table-wrap"><table class="ev" id="students"></table></div>
+    </div>
+
+    <h2 class="block-title">Rincian per kelompok</h2>
+    <div id="groups"></div>
+
+    <div class="ev-card method" id="metode">
+        <h3>Metode penilaian</h3>
+        <ol>
+            <li><b>Jumlah commit.</b> Seluruh branch di-clone; commit unik dihitung per anggota. Alias git (nama/email berbeda)
+                digabung ke akun GitHub di roster. Commit merge dipisahkan dari commit kerja. Baris diubah tidak menghitung
+                file data, gambar, notebook, dan lockfile.</li>
+            <li><b>Keseriusan (0–100).</b> Keteraturan hari aktif (15), sebaran mingguan (10), tidak menumpuk di satu hari (10),
+                tidak kebut di 48 jam terakhir (10), alur branch + PR (15), code review (5), keaktifan &amp; pemerataan anggota (15),
+                CI + tes otomatis (10), kualitas pesan commit (10).</li>
+            <li><b>Kesesuaian pesan commit.</b> Pesan dan path file dipetakan ke kategori (data, training, api, deploy, ci, tests,
+                monitoring, docs, …). Skor = 0,6 &times; porsi file yang dijelaskan pesan + 0,4 &times; porsi klaim pesan yang ada filenya.
+                Sesuai &ge; 0,7; sebagian 0,4–0,7; pesan generik (mis. “update”) = 0.</li>
+            <li><b>Faktor kontribusi.</b> Porsi gabungan = commit 20% + baris diubah (log) 20% + file unik 15% + PR merged 20% +
+                review/merge PR anggota lain 10% + lembar kontribusi 15%. Lembar kontribusi = tugas dari nama branch
+                (NIM/nama) atau pemilik PR branch tersebut, diverifikasi dengan porsi commit anggota yang menyentuh area tugasnya.
+                Faktor = min(1, porsi &times; jumlah anggota). Jika tidak ada PR, bobot PR dialihkan ke commit.</li>
+        </ol>
+        <p>Penilaian ini otomatis dan berbasis heuristik; hasilnya menjadi bahan pertimbangan, bukan pengganti penilaian dosen.</p>
+    </div>
+
+    <footer class="site-footer">
+        <span class="brand-mark">ALR</span>
+        <p>&copy; 2026 Ahmad Luky Ramdani. All rights reserved.</p>
+    </footer>
+</div>
+<div class="tip" id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>
