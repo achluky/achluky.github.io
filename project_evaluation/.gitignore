@@ -3,3 +3,6 @@ repos/
 output/
 *.csv
 __pycache__/
+
+# jadwal presentasi boleh dipublikasikan
+!jadwal_presentasi_mlops.csv

@@ -148,7 +148,7 @@
         table.jd tr.grp { cursor: pointer; }
         table.jd tr.grp:hover td { background: var(--accent-soft); }
         .kls { display: inline-block; min-width: 30px; text-align: center; padding: 1px 7px; border-radius: 6px; font-size: .74rem; font-weight: 600; background: var(--paper-alt); color: var(--ink-soft); }
-        .dl-btn { font: inherit; font-size: .84rem; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 14px; }
+        .dl-btn { text-decoration: none; display: inline-block; font: inherit; font-size: .84rem; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 14px; }
         .dl-btn:hover { border-color: var(--accent); color: var(--accent); }
 
         /* ---------- pemilih kelompok (master-detail) ---------- */
@@ -203,7 +203,7 @@
                 <h3>Jadwal presentasi proyek</h3>
                 <p class="ev-sub" id="jd-sub"></p>
             </div>
-            <button type="button" class="dl-btn" id="jd-csv"><i class="fas fa-download"></i> Unduh CSV</button>
+            <a class="dl-btn" id="jd-csv" href="jadwal_presentasi_mlops.csv" download="jadwal_presentasi_mlops.csv"><i class="fas fa-download"></i> Unduh CSV</a>
         </div>
         <div class="chips" id="jd-legend"></div>
         <div class="ev-table-wrap"><table class="ev jd" id="jadwal"></table></div>
@@ -293,6 +293,6 @@
     </footer>
 </div>
 <div class="tip" id="tip"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261220"></script>
 </body>
 </html>

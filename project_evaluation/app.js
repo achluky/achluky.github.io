@@ -238,15 +238,6 @@
       <tr class="sesi"><td colspan="7">Sesi siang · ${hhmm(JADWAL.sesi[1].mulai)}–${hhmm(last.selesai)} · ${siang.length} kelompok</td></tr>
       ${siang.map(row).join('')}</tbody>`;
     tbl.querySelectorAll('tr.grp').forEach(tr => tr.onclick = () => onPick(tr.dataset.k, tr.dataset.g));
-    $('#jd-csv').onclick = () => {
-      const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-      const lines = [['No', 'Sesi', 'Mulai', 'Selesai', 'Presentasi', 'Tanya jawab', 'Kelas', 'Kelompok', 'Judul proyek', 'Repositori'].map(q).join(',')]
-        .concat(rows.map(r => [r.no, r.sesi, hhmm(r.mulai), hhmm(r.selesai), `${hhmm(r.mulai)}-${hhmm(r.tanya)}`, `${hhmm(r.tanya)}-${hhmm(r.selesai)}`,
-          r.kelas, r.g.kelompok, r.g.judul, r.g.url || r.g.repo].map(q).join(',')));
-      const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jadwal_presentasi_mlops.csv';
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
-    };
   }
 
   // ---------------- render ----------------
