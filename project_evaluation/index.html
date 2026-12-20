@@ -138,6 +138,19 @@
         .mx-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: .76rem; color: var(--ink-soft); margin-top: 10px; }
         .mx-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
 
+        /* ---------- jadwal presentasi ---------- */
+        table.jd td.t { font-variant-numeric: tabular-nums; font-weight: 600; }
+        table.jd td.sub { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: .8rem; }
+        table.jd tr.sesi td { background: var(--paper-alt); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 7px 10px; }
+        table.jd tr.istirahat td { background: var(--paper); color: var(--muted); font-style: italic; text-align: center; }
+        table.jd tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+        table.jd tr.hl td { background: var(--accent-soft); }
+        table.jd tr.grp { cursor: pointer; }
+        table.jd tr.grp:hover td { background: var(--accent-soft); }
+        .kls { display: inline-block; min-width: 30px; text-align: center; padding: 1px 7px; border-radius: 6px; font-size: .74rem; font-weight: 600; background: var(--paper-alt); color: var(--ink-soft); }
+        .dl-btn { font: inherit; font-size: .84rem; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 14px; }
+        .dl-btn:hover { border-color: var(--accent); color: var(--accent); }
+
         /* ---------- pemilih kelompok (master-detail) ---------- */
         .gsel { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
         .gsel button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 6px 12px; font-size: .84rem; display: inline-flex; align-items: center; gap: 6px; }
@@ -174,6 +187,7 @@
     <div class="ev-sticky">
         <div class="ev-tabs" id="tabs" role="tablist" aria-label="Pilih kelas"></div>
         <nav class="ev-secnav" aria-label="Bagian halaman">
+            <a href="#sec-jadwal">Jadwal presentasi</a>
             <a href="#sec-ringkasan">Ringkasan</a>
             <a href="#sec-peta">Peta kelas</a>
             <a href="#sec-rekap">Rekap kelompok</a>
@@ -182,6 +196,18 @@
             <a href="#metode">Metode</a>
         </nav>
     </div>
+
+    <section class="ev-sec ev-card" id="sec-jadwal" style="margin-top:22px">
+        <div class="group-head" style="align-items:flex-start">
+            <div style="flex:1;min-width:260px">
+                <h3>Jadwal presentasi proyek</h3>
+                <p class="ev-sub" id="jd-sub"></p>
+            </div>
+            <button type="button" class="dl-btn" id="jd-csv"><i class="fas fa-download"></i> Unduh CSV</button>
+        </div>
+        <div class="chips" id="jd-legend"></div>
+        <div class="ev-table-wrap"><table class="ev jd" id="jadwal"></table></div>
+    </section>
 
     <section class="ev-sec" id="sec-ringkasan">
         <div class="ev-kpis" id="kpis"></div>

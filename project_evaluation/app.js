@@ -201,6 +201,54 @@
     return card;
   }
 
+
+  // ---------------- jadwal presentasi (semua kelas, berurutan) ----------------
+  // Sesi pagi 08.00–09.45, sesi siang mulai 13.00; tiap kelompok 15 menit = 10 presentasi + 5 tanya jawab.
+  const JADWAL = { sesi: [{ nama: 'Sesi pagi', mulai: 8 * 60, selesai: 9 * 60 + 45 }, { nama: 'Sesi siang', mulai: 13 * 60, selesai: null }], slot: 15, presentasi: 10 };
+  const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + '.' + String(m % 60).padStart(2, '0');
+  function buildSchedule(classes) {
+    const queue = classes.flatMap(c => [...c.groups].sort((a, b) => gnum(a.kelompok) - gnum(b.kelompok)).map(g => ({ kelas: c.kelas, g })));
+    const rows = []; let q = 0, no = 1;
+    JADWAL.sesi.forEach(S => {
+      let t = S.mulai;
+      while (q < queue.length && (S.selesai == null || t + JADWAL.slot <= S.selesai)) {
+        rows.push({ ...queue[q++], no: no++, sesi: S.nama, mulai: t, tanya: t + JADWAL.presentasi, selesai: t + JADWAL.slot });
+        t += JADWAL.slot;
+      }
+    });
+    return rows;
+  }
+  function renderSchedule(rows, kelasAktif, onPick) {
+    const tbl = $('#jadwal');
+    const first = rows[0], last = rows[rows.length - 1];
+    const pagi = rows.filter(r => r.sesi === 'Sesi pagi'), siang = rows.filter(r => r.sesi !== 'Sesi pagi');
+    $('#jd-sub').textContent = `${rows.length} kelompok dari semua kelas, masing-masing ${JADWAL.slot} menit (${JADWAL.presentasi} menit presentasi + ${JADWAL.slot - JADWAL.presentasi} menit tanya jawab). ` +
+      `Mulai ${hhmm(first.mulai)}, selesai ${hhmm(last.selesai)}. Baris kelas yang sedang dipilih disorot; klik baris untuk membuka rincian kelompok.`;
+    const per = {}; rows.forEach(r => { per[r.kelas] = per[r.kelas] || []; per[r.kelas].push(r); });
+    $('#jd-legend').innerHTML = Object.entries(per).map(([k, a]) => `<span class="chip">Kelas ${esc(k)}: ${a.length} kelompok · ${hhmm(a[0].mulai)}–${hhmm(a[a.length - 1].selesai)}</span>`).join('');
+    const row = r => `<tr class="grp ${r.kelas === kelasAktif ? 'hl' : ''}" data-k="${esc(r.kelas)}" data-g="${slug(r.g.kelompok)}">
+      <td class="num">${r.no}</td><td class="t">${hhmm(r.mulai)}–${hhmm(r.selesai)}</td>
+      <td class="sub">${hhmm(r.mulai)}–${hhmm(r.tanya)}</td><td class="sub">${hhmm(r.tanya)}–${hhmm(r.selesai)}</td>
+      <td><span class="kls">${esc(r.kelas)}</span></td><td>${esc(r.g.kelompok)}</td>
+      <td class="wrap-cell"><span class="clamp" title="${esc(r.g.judul)}">${esc(r.g.judul)}</span></td></tr>`;
+    tbl.innerHTML = `<thead><tr><th class="num">No</th><th>Waktu</th><th>Presentasi</th><th>Tanya jawab</th><th>Kelas</th><th>Kelompok</th><th>Judul proyek</th></tr></thead><tbody>
+      <tr class="sesi"><td colspan="7">Sesi pagi · ${hhmm(JADWAL.sesi[0].mulai)}–${hhmm(JADWAL.sesi[0].selesai)} · ${pagi.length} kelompok</td></tr>
+      ${pagi.map(row).join('')}
+      <tr class="istirahat"><td colspan="7">Jeda ${hhmm(JADWAL.sesi[0].selesai)}–${hhmm(JADWAL.sesi[1].mulai)}</td></tr>
+      <tr class="sesi"><td colspan="7">Sesi siang · ${hhmm(JADWAL.sesi[1].mulai)}–${hhmm(last.selesai)} · ${siang.length} kelompok</td></tr>
+      ${siang.map(row).join('')}</tbody>`;
+    tbl.querySelectorAll('tr.grp').forEach(tr => tr.onclick = () => onPick(tr.dataset.k, tr.dataset.g));
+    $('#jd-csv').onclick = () => {
+      const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const lines = [['No', 'Sesi', 'Mulai', 'Selesai', 'Presentasi', 'Tanya jawab', 'Kelas', 'Kelompok', 'Judul proyek', 'Repositori'].map(q).join(',')]
+        .concat(rows.map(r => [r.no, r.sesi, hhmm(r.mulai), hhmm(r.selesai), `${hhmm(r.mulai)}-${hhmm(r.tanya)}`, `${hhmm(r.tanya)}-${hhmm(r.selesai)}`,
+          r.kelas, r.g.kelompok, r.g.judul, r.g.url || r.g.repo].map(q).join(',')));
+      const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jadwal_presentasi_mlops.csv';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+    };
+  }
+
   // ---------------- render ----------------
   fetch('data/summary.json', { cache: 'no-store' }).then(r => r.json()).then(D => {
     const classes = D.classes || [{ kelas: D.kelas, generated: D.generated, groups: D.groups }];
@@ -215,11 +263,14 @@
     const pick = (k, gslug) => {
       const C = classes.find(c => c.kelas === k) || classes[0];
       tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === C.kelas));
+      renderSchedule(schedRows, C.kelas, (k, g) => { pick(k, g); selectGroup(g, true); });
       if (current !== C) { current = C; renderClass(C, gslug); }
       else if (gslug) selectGroup(gslug, false);
     };
     tabs.querySelectorAll('button').forEach(b => b.onclick = () => pick(b.dataset.k));
-    window.addEventListener('hashchange', () => { const h = parseHash(); pick(h.k, h.g); });
+    // hanya hash kelas (#RA, #RA/kelompok-3) yang dipakai; tautan bagian (#sec-…) diabaikan
+    window.addEventListener('hashchange', () => { const h = parseHash(); if (classes.some(c => c.kelas === h.k)) pick(h.k, h.g); });
+    const schedRows = buildSchedule(classes);
 
     let selectGroup = () => {};
 
