@@ -22,60 +22,130 @@
             --series-5: #ee7fac;
             --series-other: #a39e93;
             --good: #1f7a3a; --warn: #a86b00; --bad: #b3261e;
+            --good-soft: #e6f2e9; --warn-soft: #fbf1dc; --bad-soft: #fbeceb;
         }
         .wrapper.viz-root { max-width: 1240px; }
-        .ev-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
-        .ev-tabs button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 10px 18px; font-weight: 600; font-size: .95rem; display: flex; flex-direction: column; align-items: flex-start; }
-        .ev-tabs button span { font-weight: 400; font-size: .74rem; color: var(--muted); }
+        .viz-root section, .viz-root .ev-card, .ev-grid-map > div, .ev-grid2 > div { min-width: 0; }
+        @media (max-width: 640px) {
+            .ev-card { padding: 16px 14px; }
+            .mx-row, .rank button { grid-template-columns: 70px 1fr; }
+            .rank button { grid-template-columns: 70px 1fr 40px; }
+            .ev-controls select, .ev-controls input { flex: 1 1 100%; min-width: 0; }
+            .ev-count { margin-left: 0; }
+        }
+
+        /* ---------- navigasi lengket: kelas + bagian ---------- */
+        .ev-sticky { position: sticky; top: 0; z-index: 20; background: var(--paper); padding: 10px 0 8px; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
+        .ev-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .ev-tabs button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 8px 16px; font-weight: 600; font-size: .92rem; display: flex; flex-direction: column; align-items: flex-start; }
+        .ev-tabs button span { font-weight: 400; font-size: .72rem; color: var(--muted); }
         .ev-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
         .ev-tabs button[aria-selected="true"] span { color: #e7f1ee; }
-        .ev-tabs button:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
-        .warn-note { background: #fbf3e2; color: #6b4a00; }
-        .warn-note ul { margin: 4px 0 0 18px; padding: 0; }
-        .ev-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 22px 0 30px; }
-        .ev-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
-        .ev-kpi .v { font-family: var(--serif); font-size: 1.9rem; color: var(--ink); line-height: 1.1; }
-        .ev-kpi .l { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+        .ev-tabs button:focus-visible, .ev-secnav a:focus-visible, .gsel button:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+        .ev-secnav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: .84rem; }
+        .ev-secnav a { color: var(--ink-soft); text-decoration: none; }
+        .ev-secnav a:hover { color: var(--accent); }
+        section.ev-sec { scroll-margin-top: 120px; }
+
+        /* ---------- KPI & perhatian ---------- */
+        .ev-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px; margin: 22px 0 16px; }
+        .ev-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+        .ev-kpi .v { font-family: var(--serif); font-size: 1.8rem; color: var(--ink); line-height: 1.1; }
+        .ev-kpi .l { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+        .ev-kpi.alert .v { color: var(--bad); }
+        .attn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-bottom: 26px; }
+        .attn-item { border-radius: 12px; padding: 12px 14px; font-size: .84rem; line-height: 1.5; }
+        .attn-item b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+        .attn-item.bad { background: var(--bad-soft); color: var(--bad); }
+        .attn-item.warn { background: var(--warn-soft); color: #6b4a00; }
+        .attn-item.good { background: var(--good-soft); color: var(--good); }
+        .attn-item a { color: inherit; text-decoration: underline; cursor: pointer; }
+
+        /* ---------- kartu & tabel ---------- */
         .ev-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 22px; }
-        .ev-card h3 { font-family: var(--serif); font-weight: 600; margin: 0 0 4px; font-size: 1.35rem; }
-        .ev-sub { color: var(--muted); font-size: .88rem; margin: 0 0 14px; }
+        .ev-card h3 { font-family: var(--serif); font-weight: 600; margin: 0 0 4px; font-size: 1.3rem; }
+        .ev-sub { color: var(--muted); font-size: .86rem; margin: 0 0 14px; }
         .ev-table-wrap { overflow-x: auto; }
-        table.ev { width: 100%; border-collapse: collapse; font-size: .86rem; }
+        .ev-table-wrap.scroll { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+        .ev-table-wrap.scroll table.ev th { position: sticky; top: 0; background: var(--surface); z-index: 1; box-shadow: 0 1px 0 var(--line); }
+        table.ev { width: 100%; border-collapse: collapse; font-size: .85rem; }
         table.ev th, table.ev td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
-        table.ev th { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+        table.ev th { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
         table.ev th.sortable { cursor: pointer; user-select: none; }
         table.ev th.sortable:hover { color: var(--accent); }
         table.ev td.num, table.ev th.num { text-align: right; font-variant-numeric: tabular-nums; }
         table.ev tr.clickable { cursor: pointer; }
         table.ev tr.clickable:hover td { background: var(--accent-soft); }
+        table.ev tr.dim td { color: var(--muted); }
         table.ev.tight th, table.ev.tight td { padding: 8px 6px; }
-        .wrap-cell { white-space: normal !important; min-width: 260px; max-width: 420px; }
+        .wrap-cell { white-space: normal !important; min-width: 220px; max-width: 320px; }
+        .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        td.tugas { white-space: normal !important; min-width: 140px; max-width: 240px; font-size: .78rem; color: var(--ink-soft); }
         .bar { display: inline-flex; align-items: center; gap: 8px; }
         .bar .track { display: block; flex: none; width: 70px; height: 8px; background: var(--paper-alt); border-radius: 4px; overflow: hidden; }
         .bar .fill { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
-        .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600; border: 1px solid currentColor; }
+        .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
         .pill.good { color: var(--good); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); }
         .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-        .ev-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
-        .ev-controls select, .ev-controls input { font: inherit; font-size: .9rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+        .ev-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; align-items: center; }
+        .ev-controls select, .ev-controls input { font: inherit; font-size: .88rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
         .ev-controls input { flex: 1; min-width: 200px; }
+        .ev-count { font-size: .8rem; color: var(--muted); margin-left: auto; }
         .ev-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-        @media (max-width: 860px) { .ev-grid2 { grid-template-columns: 1fr; } }
-        .ev-h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; font-weight: 600; }
+        .ev-grid-map { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; }
+        @media (max-width: 920px) { .ev-grid2, .ev-grid-map { grid-template-columns: 1fr; } }
+        .ev-h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; font-weight: 600; }
         .comp-row { display: grid; grid-template-columns: 1fr 80px 52px; gap: 10px; align-items: center; font-size: .84rem; padding: 4px 0; }
         .comp-row .ket { color: var(--muted); font-size: .76rem; grid-column: 1 / -1; margin-top: -4px; }
         .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
         .chip { font-size: .76rem; background: var(--paper-alt); border-radius: 999px; padding: 3px 10px; color: var(--ink-soft); }
-        .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: var(--ink-soft); margin-top: 6px; }
+        .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .78rem; color: var(--ink-soft); margin-top: 6px; }
         .chart-box { position: relative; }
-        .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: .76rem; padding: 7px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transition: opacity .1s; z-index: 5; }
+        .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: .76rem; padding: 7px 10px; border-radius: 8px; white-space: nowrap; opacity: 0; transition: opacity .1s; z-index: 50; }
         .tip b { font-weight: 600; }
         .note { background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; font-size: .85rem; color: var(--accent-deep); margin: 12px 0; }
+        .warn-note { background: var(--warn-soft); color: #6b4a00; }
+        .warn-note ul { margin: 4px 0 0 18px; padding: 0; }
         .err { color: var(--bad); font-weight: 500; }
         .method p, .method li { font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
-        details.flag summary { cursor: pointer; font-size: .85rem; color: var(--accent); margin-top: 10px; }
+        details.flag summary, details.method summary { cursor: pointer; font-size: .85rem; color: var(--accent); margin-top: 10px; }
+        details.method summary { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); font-weight: 600; margin: 0; }
         .score-big { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
         .group-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+
+        /* ---------- peta kelas: skor kelompok ---------- */
+        .rank { display: flex; flex-direction: column; gap: 4px; }
+        .rank button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 86px 1fr 44px; gap: 10px; align-items: center; padding: 5px 6px; border-radius: 8px; font-size: .84rem; }
+        .rank button:hover, .rank button:focus-visible { background: var(--accent-soft); }
+        .rank .rtrack { height: 14px; background: var(--paper-alt); border-radius: 4px; position: relative; overflow: hidden; }
+        .rank .rfill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 0 4px 4px 0; }
+        .rank .rmark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .55; }
+        .rank .rv { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .rank .na { color: var(--bad); font-size: .76rem; }
+
+        /* ---------- peta kelas: matriks faktor ---------- */
+        .mx { display: flex; flex-direction: column; gap: 6px; }
+        .mx-row { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: center; cursor: pointer; border-radius: 8px; padding: 2px 6px; }
+        .mx-row:hover { background: var(--accent-soft); }
+        .mx-row .gl { font-size: .84rem; }
+        .mx-cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+        .mx-cell { border-radius: 6px; padding: 4px 7px; font-size: .72rem; line-height: 1.25; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px solid transparent; }
+        .mx-cell b { display: block; font-size: .8rem; font-variant-numeric: tabular-nums; }
+        .mx-cell.good { background: var(--good-soft); color: var(--good); }
+        .mx-cell.warn { background: var(--warn-soft); color: #7a5200; }
+        .mx-cell.bad { background: var(--bad-soft); color: var(--bad); border-color: currentColor; }
+        .mx-cell.na { background: var(--paper-alt); color: var(--muted); }
+        .mx-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: .76rem; color: var(--ink-soft); margin-top: 10px; }
+        .mx-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+
+        /* ---------- pemilih kelompok (master-detail) ---------- */
+        .gsel { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+        .gsel button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 6px 12px; font-size: .84rem; display: inline-flex; align-items: center; gap: 6px; }
+        .gsel button .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+        .gsel button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); font-weight: 600; }
+        .gnav { display: flex; gap: 8px; }
+        .gnav button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 6px 12px; font-size: .82rem; color: var(--ink-soft); }
+        .gnav button:disabled { opacity: .4; cursor: default; }
     </style>
 </head>
 <body>
@@ -96,35 +166,83 @@
     <div class="course-page-head">
         <p class="eyebrow">Evaluasi Proyek &middot; <span id="mk"></span></p>
         <h1 class="name">Ringkasan Evaluasi Repositori Kelompok</h1>
-        <p class="bio">Penilaian berbasis riwayat GitHub untuk seluruh kelas (pilih kelas di bawah): jumlah commit per kontributor, keseriusan &amp; intensitas pengerjaan,
+        <p class="bio">Penilaian berbasis riwayat GitHub: jumlah commit per kontributor, keseriusan &amp; intensitas pengerjaan,
             kesesuaian pesan commit dengan file yang diubah, dan faktor kontribusi tiap anggota.
             <span id="gen" style="color:var(--muted)"></span></p>
     </div>
 
-    <div class="ev-tabs" id="tabs" role="tablist" aria-label="Pilih kelas"></div>
-    <div class="ev-kpis" id="kpis"></div>
-
-    <div class="ev-card">
-        <h3>Rekap per kelompok</h3>
-        <p class="ev-sub">Klik judul kolom untuk mengurutkan; klik baris untuk melompat ke rincian kelompok.</p>
-        <div class="ev-table-wrap"><table class="ev" id="overview"></table></div>
+    <div class="ev-sticky">
+        <div class="ev-tabs" id="tabs" role="tablist" aria-label="Pilih kelas"></div>
+        <nav class="ev-secnav" aria-label="Bagian halaman">
+            <a href="#sec-ringkasan">Ringkasan</a>
+            <a href="#sec-peta">Peta kelas</a>
+            <a href="#sec-rekap">Rekap kelompok</a>
+            <a href="#sec-mhs">Mahasiswa</a>
+            <a href="#sec-rincian">Rincian kelompok</a>
+            <a href="#metode">Metode</a>
+        </nav>
     </div>
 
-    <div class="ev-card">
-        <h3>Faktor kontribusi seluruh mahasiswa</h3>
-        <p class="ev-sub">Nilai individu yang disarankan = nilai kelompok &times; faktor kontribusi.</p>
-        <div class="ev-controls">
-            <select id="f-group"><option value="">Semua kelompok</option></select>
-            <input id="f-search" type="search" placeholder="Cari nama, NIM, atau akun GitHub…">
+    <section class="ev-sec" id="sec-ringkasan">
+        <div class="ev-kpis" id="kpis"></div>
+        <div class="attn" id="attn"></div>
+    </section>
+
+    <section class="ev-sec ev-card" id="sec-peta">
+        <h3>Peta kelas</h3>
+        <p class="ev-sub">Gambaran cepat seluruh kelompok. Klik sebuah kelompok untuk membuka rinciannya.</p>
+        <div class="ev-grid-map">
+            <div>
+                <div class="ev-h4" style="margin-top:0">Skor keseriusan per kelompok (0–100)</div>
+                <div class="rank" id="rank"></div>
+                <div class="legend"><span><span class="swatch" style="background:var(--ink);opacity:.55;width:2px"></span>garis = rata-rata kelas</span></div>
+            </div>
+            <div>
+                <div class="ev-h4" style="margin-top:0">Faktor kontribusi tiap anggota</div>
+                <div class="mx" id="matrix"></div>
+                <div class="mx-legend">
+                    <span style="--c:var(--good-soft);">&ge; 0,9 penuh</span>
+                    <span style="--c:var(--warn-soft);">0,6–0,9 sedang</span>
+                    <span style="--c:var(--bad-soft);">&lt; 0,6 rendah</span>
+                    <span style="--c:var(--paper-alt);">tidak dianalisis</span>
+                </div>
+            </div>
         </div>
-        <div class="ev-table-wrap"><table class="ev" id="students"></table></div>
-    </div>
+    </section>
 
-    <h2 class="block-title">Rincian per kelompok</h2>
-    <div id="groups"></div>
+    <section class="ev-sec ev-card" id="sec-rekap">
+        <h3>Rekap per kelompok</h3>
+        <p class="ev-sub">Klik judul kolom untuk mengurutkan; klik baris untuk membuka rincian kelompok.</p>
+        <div class="ev-table-wrap"><table class="ev" id="overview"></table></div>
+    </section>
 
-    <div class="ev-card method" id="metode">
-        <h3>Metode penilaian</h3>
+    <section class="ev-sec ev-card" id="sec-mhs">
+        <h3>Faktor kontribusi seluruh mahasiswa</h3>
+        <p class="ev-sub">Nilai individu yang disarankan = nilai kelompok &times; faktor kontribusi. Klik baris untuk membuka kelompoknya.</p>
+        <div class="ev-controls">
+            <select id="f-group" aria-label="Filter kelompok"><option value="">Semua kelompok</option></select>
+            <select id="f-status" aria-label="Filter status">
+                <option value="">Semua mahasiswa</option>
+                <option value="attn">Perlu perhatian (faktor &lt; 0,6 / tanpa commit)</option>
+                <option value="good">Faktor penuh (&ge; 0,9)</option>
+            </select>
+            <input id="f-search" type="search" placeholder="Cari nama, NIM, atau akun GitHub…" aria-label="Cari mahasiswa">
+            <span class="ev-count" id="f-count"></span>
+        </div>
+        <div class="ev-table-wrap scroll"><table class="ev" id="students"></table></div>
+    </section>
+
+    <section class="ev-sec" id="sec-rincian">
+        <h2 class="block-title">Rincian per kelompok</h2>
+        <div class="group-head" style="align-items:center">
+            <div class="gsel" id="gsel" role="tablist" aria-label="Pilih kelompok"></div>
+            <div class="gnav"><button type="button" id="gprev">&larr; Sebelumnya</button><button type="button" id="gnext">Berikutnya &rarr;</button></div>
+        </div>
+        <div id="groups"></div>
+    </section>
+
+    <details class="ev-card method ev-sec" id="metode">
+        <summary>Metode penilaian</summary>
         <ol>
             <li><b>Jumlah commit.</b> Seluruh branch di-clone; commit unik dihitung per anggota. Alias git (nama/email berbeda)
                 digabung ke akun GitHub di roster. Commit merge dipisahkan dari commit kerja. Baris diubah tidak menghitung
@@ -141,7 +259,7 @@
                 Faktor = min(1, porsi &times; jumlah anggota). Jika tidak ada PR, bobot PR dialihkan ke commit.</li>
         </ol>
         <p>Penilaian ini otomatis dan berbasis heuristik; hasilnya menjadi bahan pertimbangan, bukan pengganti penilaian dosen.</p>
-    </div>
+    </details>
 
     <footer class="site-footer">
         <span class="brand-mark">ALR</span>
