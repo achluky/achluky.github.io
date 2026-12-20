@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Evaluasi Proyek MLOps - Ringkasan Repositori Kelompok</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../stylesheets/portfolio.css">
     <style>
         .viz-root {
@@ -35,7 +32,7 @@
         }
 
         /* ---------- navigasi lengket: kelas + bagian ---------- */
-        .ev-sticky { position: sticky; top: 0; z-index: 20; background: var(--paper); padding: 10px 0 8px; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
+        .ev-sticky { position: sticky; top: 66px; z-index: 20; background: var(--paper); padding: 10px 0 8px; margin: 14px 0 0; border-bottom: 1px solid var(--line); }
         .ev-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
         .ev-tabs button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 8px 16px; font-weight: 600; font-size: .92rem; display: flex; flex-direction: column; align-items: flex-start; }
         .ev-tabs button span { font-weight: 400; font-size: .72rem; color: var(--muted); }
@@ -63,7 +60,7 @@
 
         /* ---------- kartu & tabel ---------- */
         .ev-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 22px; }
-        .ev-card h3 { font-family: var(--serif); font-weight: 600; margin: 0 0 4px; font-size: 1.3rem; }
+        .ev-card h3 { font-family: var(--sans); font-weight: 800; letter-spacing: -.015em; margin: 0 0 4px; font-size: 1.2rem; }
         .ev-sub { color: var(--muted); font-size: .86rem; margin: 0 0 14px; }
         .ev-table-wrap { overflow-x: auto; }
         .ev-table-wrap.scroll { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
@@ -165,16 +162,12 @@
 <div class="top-bar"></div>
 <div class="wrapper viz-root">
     <nav class="site-nav">
-        <a class="brand" href="../index.html">
-            <span class="brand-mark">ALR</span>
-            <span class="brand-name">Ahmad Luky Ramdani</span>
-        </a>
-        <div class="links">
-            <a href="../index.html">Home</a>
-            <a class="active" href="../teaching.html">Teaching</a>
-            <a href="https://scholar.google.com/citations?user=gjOzo9MAAAAJ&hl=en">Publications</a>
-        </div>
-    </nav>
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">ALR</span>
+                <span class="brand-name">Ahmad Luky Ramdani<small>Dosen Sains Data · ITERA</small></span>
+            </a>
+            <div class="links"><a href="../index.html">Beranda</a><a class="active" href="../teaching.html">Pengajaran</a><a href="../penelitian.html">Penelitian</a><a href="../pengabdian.html">Pengabdian</a><a href="../bimbingan.html">Bimbingan TA</a></div>
+        </nav>
 
     <div class="course-page-head">
         <p class="eyebrow">Evaluasi Proyek &middot; <span id="mk"></span></p>
@@ -288,9 +281,10 @@
     </details>
 
     <footer class="site-footer">
-        <span class="brand-mark">ALR</span>
-        <p>&copy; 2026 Ahmad Luky Ramdani. All rights reserved.</p>
-    </footer>
+            <span class="brand-mark">ALR</span>
+            <p>&copy; 2026 Ahmad Luky Ramdani · Program Studi Sains Data, Institut Teknologi Sumatera</p>
+            <div class="foot-links"><a href="mailto:ahmadluky@sd.itera.ac.id">Email</a><a href="https://scholar.google.com/citations?user=gjOzo9MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/achluky" target="_blank" rel="noopener">GitHub</a></div>
+        </footer>
 </div>
 <div class="tip" id="tip"></div>
 <script src="app.js?v=20261220"></script>

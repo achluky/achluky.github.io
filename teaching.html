@@ -1,171 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teaching - Ahmad Luky Ramdani</title>
-
-    <!-- Font Awesome -->
+    <title>Pengajaran · Ahmad Luky Ramdani</title>
+    <meta name="description" content="Mata kuliah yang diampu Ahmad Luky Ramdani di Program Studi Sains Data ITERA, lengkap dengan RPS dan materi.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Shared portfolio styling -->
     <link rel="stylesheet" href="stylesheets/portfolio.css">
 </head>
 <body>
     <div class="top-bar"></div>
     <div class="wrapper">
-
-        <!-- Navigation -->
         <nav class="site-nav">
             <a class="brand" href="index.html">
                 <span class="brand-mark">ALR</span>
-                <span class="brand-name">Ahmad Luky Ramdani</span>
+                <span class="brand-name">Ahmad Luky Ramdani<small>Dosen Sains Data · ITERA</small></span>
             </a>
-            <div class="links">
-                <a href="index.html">Home</a>
-                <a class="active" href="teaching.html">Teaching</a>
-                <a href="https://scholar.google.com/citations?user=gjOzo9MAAAAJ&hl=en">Publications</a>
-            </div>
+            <div class="links"><a href="index.html">Beranda</a><a class="active" href="teaching.html">Pengajaran</a><a href="penelitian.html">Penelitian</a><a href="pengabdian.html">Pengabdian</a><a href="bimbingan.html">Bimbingan TA</a></div>
         </nav>
 
-        <!-- Page header -->
-        <div class="section-head" style="max-width: 68ch; padding-top: 56px;">
-            <p class="eyebrow center">Teaching</p>
-            <h2>Courses &amp; Curriculum</h2>
-            <p>Courses I currently teach in the Data Science program at Institut Teknologi Sumatera (ITERA), spanning
-                data visualization, functional programming, and deep learning.</p>
-        </div>
+        <header class="page-head">
+            <p class="eyebrow">Pendidikan</p>
+            <h1>Pengajaran</h1>
+            <p>Mata kuliah yang saya ampu di Program Studi Sains Data, Institut Teknologi Sumatera. Setiap mata kuliah memiliki halaman Rencana Pembelajaran Semester (RPS) berisi capaian, topik, materi, dan penilaian per pertemuan.</p>
+        </header>
 
-        <!-- Courses -->
         <section>
+            <div class="semester-label">Semester ganjil</div>
+            <div class="course-list">
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-brain"></i></div>
+                    <div class="course-body">
+                        <div class="course-badges"><span class="badge accent">Ganjil 2026/2027</span><span class="badge">Sains Data</span></div>
+                        <h3>Deep Learning</h3>
+                        <p>Teknik dan prinsip deep learning untuk membangun model yang belajar dan membuat prediksi dari data, dari CNN dan RNN sampai Transformer, GAN, dan autoencoder.</p>
+                    </div>
+                    <div class="course-cta"><a href="dl/index.html">RPS &amp; materi <i class="fas fa-arrow-right"></i></a></div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-sitemap"></i></div>
+                    <div class="course-body">
+                        <div class="course-badges"><span class="badge accent">Ganjil 2026/2027</span><span class="badge">Sains Data</span></div>
+                        <h3>Data Mining</h3>
+                        <p>Teknik dan prinsip menemukan pola dan pengetahuan dari data berukuran besar: asosiasi, klasterisasi, deteksi komunitas, dan deteksi outlier.</p>
+                    </div>
+                    <div class="course-cta"><a href="dm/index.html">RPS &amp; materi <i class="fas fa-arrow-right"></i></a></div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-gears"></i></div>
+                    <div class="course-body">
+                        <div class="course-badges"><span class="badge accent">Ganjil 2026/2027</span><span class="badge">Sains Data</span></div>
+                        <h3>Machine Learning Operations (MLOps)</h3>
+                        <p>Praktik yang memadukan machine learning, rekayasa perangkat lunak, dan DevOps untuk mengelola siklus hidup model dari pengembangan hingga produksi.</p>
+                    </div>
+                    <div class="course-cta"><a href="mlo/index.html">RPS &amp; materi <i class="fas fa-arrow-right"></i></a></div>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon"><i class="fas fa-database"></i></div>
+                    <div class="course-body">
+                        <div class="course-badges"><span class="badge accent">Ganjil 2026/2027</span><span class="badge">Sains Data</span></div>
+                        <h3>Teknologi Basis Data</h3>
+                        <p>Proses yang terjadi di dalam DBMS dan cara kerjanya, sebagai dasar untuk mengoptimalkan performa basis data, termasuk vector database dan NoSQL.</p>
+                    </div>
+                    <div class="course-cta"><a href="tbd/index.html">RPS &amp; materi <i class="fas fa-arrow-right"></i></a></div>
+                </div>
+            </div>
+
+            <div class="semester-label">Semester genap</div>
             <div class="course-list">
                 <div class="course-card">
                     <div class="course-icon"><i class="fas fa-chart-line"></i></div>
                     <div class="course-body">
-                        <div class="course-badges">
-                            <span class="badge">Genap 2025/2026</span>
-                            <span class="badge">Sains Data</span>
-                        </div>
-                        <h3>Data Visualization</h3>
-                        <p>A technique for creating interactive and informative visual representations of data.</p>
-                        <p class="course-ref">Reference: Visualization Analysis and Design, Tamara Munzner &mdash; <a href="https://www.cs.ubc.ca/~tmm/vadbook/" target="_blank">Book</a></p>
+                        <div class="course-badges"><span class="badge">SD25-32001</span><span class="badge">3 SKS</span><span class="badge warm">Genap 2025/2026</span><span class="badge">Sains Data</span></div>
+                        <h3>Visualisasi Data</h3>
+                        <p>Teknik dan prinsip visualisasi data untuk membuat representasi visual yang interaktif dan informatif.</p><p class="course-ref">Rujukan utama: <em>Visualization Analysis and Design</em>, Tamara Munzner &mdash; <a href="https://www.cs.ubc.ca/~tmm/vadbook/" target="_blank" rel="noopener">buku</a></p>
                     </div>
-                    <div class="course-cta">
-                        <a href="visdat/index.html">Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                    <div class="course-cta"><a href="visdat/index.html">RPS &amp; materi <i class="fas fa-arrow-right"></i></a></div>
                 </div>
-
                 <div class="course-card">
                     <div class="course-icon"><i class="fas fa-code"></i></div>
                     <div class="course-body">
-                        <div class="course-badges">
-                            <span class="badge">Genap 2025/2026</span>
-                            <span class="badge">Sains Data</span>
-                        </div>
-                        <h3>Functional Programming</h3>
-                        <p>A programming paradigm that treats computation as the evaluation of mathematical functions.</p>
+                        <div class="course-badges"><span class="badge">3 SKS</span><span class="badge warm">Genap 2025/2026</span><span class="badge">Sains Data</span></div>
+                        <h3>Pemrograman Berbasis Fungsi</h3>
+                        <p>Paradigma functional programming: fungsi murni, immutability, higher-order function, dan penerapannya dalam pengembangan perangkat lunak modern.</p>
                     </div>
-                    <div class="course-cta">
-                        <a href="pbf/index.html">Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
+                    <div class="course-cta"><a href="pbf/index.html">RPS &amp; materi <i class="fas fa-arrow-right"></i></a></div>
                 </div>
-
-                <div class="course-card">
-                    <div class="course-icon"><i class="fas fa-brain"></i></div>
-                    <div class="course-body">
-                        <div class="course-badges">
-                            <span class="badge">Ganjil 2026/2025</span>
-                            <span class="badge">Sains Data</span>
-                        </div>
-                        <h3>Deep Learning</h3>
-                        <p>A subset of machine learning that uses neural networks with multiple layers to learn and make predictions.</p>
-                    </div>
-                    <div class="course-cta">
-                        <a href="dl/index.html">Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                 <div class="course-card">
-                    <div class="course-icon"><i class="fas fa-database"></i></div>
-                    <div class="course-body">
-                        <div class="course-badges">
-                            <span class="badge">Ganjil 2026/2025</span>
-                            <span class="badge">Sains Data</span>
-                        </div>
-                        <h3>Data Mining</h3>
-                        <p>The process of discovering patterns and knowledge from large amounts of data.</p>
-                    </div>
-                    <div class="course-cta">
-                        <a href="dm/index.html">Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                 <div class="course-card">
-                    <div class="course-icon"><i class="fas fa-cogs"></i></div>
-                    <div class="course-body">
-                        <div class="course-badges">
-                            <span class="badge">Ganjil 2026/2025</span>
-                            <span class="badge">Sains Data</span>
-                        </div>
-                        <h3>Machine Learning Operations</h3>
-                        <p>The process of deploying, monitoring, and maintaining machine learning models in production environments.</p>
-                    </div>
-                    <div class="course-cta">
-                        <a href="mlo/index.html">Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <div class="course-card">
-                    <div class="course-icon"><i class="fas fa-database"></i></div>
-                    <div class="course-body">
-                        <div class="course-badges">
-                            <span class="badge">Ganjil 2026/2025</span>
-                            <span class="badge">Sains Data</span>
-                        </div>
-                        <h3>Teknologi Basis Data</h3>
-                        <p>Matakulih ini mmembahas terkait dengan proses yang terdajadi dalam suatu DBMS dan memahami bagaiamana DBMS berkerja untuk melakukan optimasi performa DBMS</p>
-                    </div>
-                    <div class="course-cta">
-                        <a href="tbd/index.html">Details <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                
-
             </div>
         </section>
 
-        <!-- Teaching philosophy -->
         <section>
             <div class="section-head">
-                <p class="eyebrow center">Approach</p>
-                <h2>Teaching Philosophy</h2>
+                <p class="eyebrow">Pendukung perkuliahan</p>
+                <h2>Proyek &amp; evaluasi</h2>
             </div>
-            <div class="principle-grid">
-                <div class="principle-card">
-                    <i class="fas fa-flask"></i>
-                    <h3>Learn by building</h3>
-                    <p>Concepts are reinforced through hands-on projects and real datasets, not just theory.</p>
-                </div>
-                <div class="principle-card">
-                    <i class="fas fa-link"></i>
-                    <h3>Bridge theory &amp; practice</h3>
-                    <p>Every model or paradigm taught is connected back to a real-world computational problem.</p>
-                </div>
-                <div class="principle-card">
-                    <i class="fas fa-seedling"></i>
-                    <h3>Curiosity-driven</h3>
-                    <p>Students are encouraged to explore data and ask questions beyond the syllabus.</p>
+            <div class="item-list">
+                <div class="item">
+                    <span class="ic blue"><i class="fas fa-code-branch"></i></span>
+                    <div><p class="meta">MLOps · Ganjil 2026/2027</p><h3>Evaluasi repositori proyek kelompok</h3><p>Penilaian berbasis riwayat GitHub: kontribusi anggota, keseriusan pengerjaan, kesesuaian pesan commit, serta jadwal presentasi proyek.</p></div>
+                    <div class="actions"><a class="btn-outline solid" href="project_evaluation/index.html">Buka</a></div>
                 </div>
             </div>
         </section>
 
-        <!-- Footer -->
+        <section>
+            <div class="section-head">
+                <p class="eyebrow">Pendekatan</p>
+                <h2>Filosofi mengajar</h2>
+            </div>
+            <div class="principle-grid">
+                <div class="principle-card"><i class="fas fa-flask"></i><h3>Belajar dengan membangun</h3><p>Konsep diperkuat lewat proyek langsung dan data nyata, bukan teori saja.</p></div>
+                <div class="principle-card"><i class="fas fa-link"></i><h3>Menjembatani teori dan praktik</h3><p>Setiap model atau paradigma dikaitkan kembali dengan masalah komputasi di dunia nyata.</p></div>
+                <div class="principle-card"><i class="fas fa-calculator"></i><h3>Hitung, lalu buktikan</h3><p>Perhitungan manual dan kode kecil yang bisa diverifikasi, agar intuisi dan angka saling menguatkan.</p></div>
+                <div class="principle-card"><i class="fas fa-seedling"></i><h3>Didorong rasa ingin tahu</h3><p>Mahasiswa diajak menjelajah data dan bertanya melampaui silabus.</p></div>
+            </div>
+        </section>
+
         <footer class="site-footer">
             <span class="brand-mark">ALR</span>
-            <p>&copy; 2026 Ahmad Luky Ramdani. All rights reserved.</p>
+            <p>&copy; 2026 Ahmad Luky Ramdani · Program Studi Sains Data, Institut Teknologi Sumatera</p>
+            <div class="foot-links"><a href="mailto:ahmadluky@sd.itera.ac.id">Email</a><a href="https://scholar.google.com/citations?user=gjOzo9MAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/achluky" target="_blank" rel="noopener">GitHub</a></div>
         </footer>
     </div>
 </body>
