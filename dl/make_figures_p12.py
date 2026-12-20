@@ -22,28 +22,30 @@ def softmax(z, axis=-1):
     return e / e.sum(axis=axis, keepdims=True)
 
 
-# Contoh manual di slide
-X = np.array([[1, 0, 1, 0], [0, 1, 0, 1], [1, 1, 1, 1]], float)
-WQ = np.array([[1, 0], [0, 1], [1, 0], [0, 1]], float)
-WK = np.array([[0, 1], [1, 0], [0, 1], [1, 0]], float)
-TOK = ["saya", "suka", "kopi"]
+# Contoh berjalan di slide (semua angka dari p12_transformer_demo.py)
+import p12_transformer_demo as demo  # noqa: E402
+
+SRC, TGT = ["saya", "suka", "kopi"], ["<bos>", "I", "like"]
 
 
 def attention_heatmaps():
-    S = (X @ WQ) @ (X @ WK).T / np.sqrt(2)
-    A = softmax(S)
-    mask = np.triu(np.full((3, 3), -np.inf), 1)
-    Ac = softmax(S + mask)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
-    for ax, M, title in [(axes[0], A, "Self-attention (encoder)"), (axes[1], Ac, "Masked / causal (decoder)")]:
+    r = demo.run()
+    panels = [(r["h1"]["A"], "Encoder · head 1", SRC, SRC),
+              (r["h2"]["A"], "Encoder · head 2", SRC, SRC),
+              (r["d1"]["A"], "Decoder masked · head 1", TGT, TGT),
+              (r["c2"]["A"], "Cross-attention · head 2", TGT, SRC)]
+    fig, axes = plt.subplots(1, 4, figsize=(15, 3.9))
+    for ax, (M, title, rows, cols) in zip(axes, panels):
         ax.imshow(M, cmap="Blues", vmin=0, vmax=1)
         for i in range(3):
             for j in range(3):
                 ax.text(j, i, f"{M[i, j]:.3f}", ha="center", va="center",
-                        color="white" if M[i, j] > 0.6 else PRIMARY, fontsize=13, weight="bold")
-        ax.set_xticks(range(3), [f"{t}\n(key)" for t in TOK])
-        ax.set_yticks(range(3), [f"{t} (query)" for t in TOK])
-        ax.set_title(title, color=PRIMARY, weight="bold")
+                        color="white" if M[i, j] > 0.6 else PRIMARY, fontsize=12, weight="bold")
+        ax.set_xticks(range(3), cols)
+        ax.set_yticks(range(3), rows)
+        ax.set_xlabel("key", color=MUTED)
+        ax.set_title(title, color=PRIMARY, weight="bold", fontsize=12)
+    axes[0].set_ylabel("query", color=MUTED)
     fig.tight_layout()
     fig.savefig(OUT / "p12_attention_manual.png", dpi=160)
     plt.close(fig)

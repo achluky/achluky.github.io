@@ -64,7 +64,8 @@
   // ---------------- grafik commit harian (stacked bar SVG) ----------------
   function dailyChart(g, colorOf, nameOf) {
     const d = g.daily; if (!d || !d.dates.length) return '<p class="ev-sub">Tidak ada data.</p>';
-    const keys = Object.keys(d.series).sort((a, b) => (g.members.findIndex(m => m.login === a) + 99) % 99 - (g.members.findIndex(m => m.login === b) + 99) % 99);
+    const order = k => { const i = g.members.findIndex(m => (m.key || m.login) === k); return i < 0 ? 99 : i; };
+    const keys = Object.keys(d.series).sort((a, b) => order(a) - order(b));
     const totals = d.dates.map((_, i) => keys.reduce((s, k) => s + d.series[k][i], 0));
     const max = Math.max(1, ...totals);
     const W = 640, H = 200, padL = 28, padB = 26, padT = 8, n = d.dates.length;
@@ -117,22 +118,38 @@
 
   // ---------------- render ----------------
   fetch('data/summary.json', { cache: 'no-store' }).then(r => r.json()).then(D => {
-    $('#mk').textContent = `${D.mata_kuliah} · Kelas ${D.kelas}`;
-    $('#gen').textContent = `Data diperbarui ${D.generated}.`;
-    const ok = D.groups.filter(g => g.status === 'ok');
-    const students = D.groups.flatMap(g => g.members.map(m => ({ ...m, kelompok: g.kelompok, status: g.status })));
+    const classes = D.classes || [{ kelas: D.kelas, generated: D.generated, groups: G }];
+    const tabs = $('#tabs');
+    tabs.innerHTML = classes.map(c => `<button type="button" data-k="${esc(c.kelas)}">Kelas ${esc(c.kelas)}<span>${c.groups.length} kelompok</span></button>`).join('');
+    const pick = k => {
+      const C = classes.find(c => c.kelas === k) || classes[0];
+      tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === C.kelas));
+      if (location.hash.slice(1) !== C.kelas) history.replaceState(null, '', '#' + C.kelas);
+      renderClass(C);
+    };
+    tabs.querySelectorAll('button').forEach(b => b.onclick = () => pick(b.dataset.k));
+    window.addEventListener('hashchange', () => pick(location.hash.slice(1)));
+
+    function renderClass(C) {
+    const G = C.groups;
+    $('#mk').textContent = `${D.mata_kuliah} · Kelas ${C.kelas}`;
+    $('#gen').textContent = `Data diperbarui ${C.generated || D.generated}.`;
+    const ok = G.filter(g => g.status === 'ok');
+    const students = G.flatMap(g => g.members.map(m => ({ ...m, kelompok: g.kelompok, status: g.status })));
+    const warnCount = G.reduce((n, g) => n + (g.roster_warnings || []).filter(w => /tertukar|kosong di roster;/.test(w)).length, 0);
     const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
 
     $('#kpis').innerHTML = [
-      [D.groups.length, 'Kelompok'], [students.length, 'Mahasiswa'],
+      [G.length, 'Kelompok'], [students.length, 'Mahasiswa'],
       [ok.reduce((s, g) => s + g.stats.commits_kerja, 0), 'Commit kerja'],
       [ok.reduce((s, g) => s + g.stats.prs_merged, 0), 'PR di-merge'],
       [fmt(avg(ok.map(g => g.keseriusan.score)), 1), 'Rata-rata keseriusan'],
       [students.filter(m => m.commits === 0).length, 'Mahasiswa tanpa commit'],
+      [G.filter(g => g.status !== 'ok').length, 'Repo gagal dianalisis'],
     ].map(([v, l]) => `<div class="ev-kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
 
     // rekap kelompok
-    const ov = D.groups.map(g => ({
+    const ov = G.map(g => ({
       g, kelompok: g.kelompok, judul: g.judul, repo: g.repo,
       commits: g.stats?.commits_kerja ?? null, prs: g.stats?.prs_merged ?? null,
       serius: g.keseriusan?.score ?? null, sesuai: g.kesesuaian?.mean ?? null,
@@ -142,22 +159,23 @@
     }));
     sortableTable($('#overview'), [
       { key: 'kelompok', label: 'Kelompok', sort: r => +r.kelompok.replace(/\D/g, '') },
-      { key: 'judul', label: 'Judul proyek', wrap: true, render: r => `${esc(r.judul)}<br><a href="${esc(r.g.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:.78rem">${esc(r.repo)}</a>` },
+      { key: 'judul', label: 'Judul proyek', wrap: true, render: r => `${esc(r.judul)}<br>${r.g.url ? `<a href="${esc(r.g.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:.78rem">${esc(r.repo)}</a>` : `<span class="err" style="font-size:.78rem">${esc(r.repo)}</span>`}` },
       { key: 'commits', label: 'Commit kerja', num: true },
       { key: 'prs', label: 'PR merged', num: true },
       { key: 'hari', label: 'Hari aktif', num: true },
       { key: 'aktif', label: 'Anggota aktif', num: true, render: r => r.aktif == null ? '–' : `${r.aktif}/${r.n}` },
       { key: 'sesuai', label: 'Kesesuaian pesan', num: true, render: r => r.sesuai == null ? '–' : bar(r.sesuai, 1, fmt(r.sesuai)) },
-      { key: 'serius', label: 'Keseriusan', num: true, render: r => r.g.status !== 'ok' ? `<span class="err">${esc(r.g.error)}</span>` : seriousPill(r.serius) },
+      { key: 'serius', label: 'Keseriusan', num: true, render: r => r.g.status !== 'ok' ? `<span class="pill bad" title="${esc(r.g.error)}">tidak dianalisis</span>` : seriousPill(r.serius) },
     ], ov, r => document.getElementById('g-' + slug(r.kelompok)).scrollIntoView({ behavior: 'smooth' }));
 
     // tabel mahasiswa
     const sel = $('#f-group');
-    D.groups.forEach(g => sel.insertAdjacentHTML('beforeend', `<option>${esc(g.kelompok)}</option>`));
+    sel.innerHTML = '<option value="">Semua kelompok</option>'; $('#f-search').value = '';
+    G.forEach(g => sel.insertAdjacentHTML('beforeend', `<option>${esc(g.kelompok)}</option>`));
     const stTable = sortableTable($('#students'), [
       { key: 'kelompok', label: 'Kelompok', sort: r => +r.kelompok.replace(/\D/g, '') },
-      { key: 'nama', label: 'Nama' }, { key: 'nim', label: 'NIM' },
-      { key: 'login', label: 'GitHub', render: r => `<a href="https://github.com/${esc(r.login)}" target="_blank" rel="noopener">${esc(r.login)}</a>` },
+      { key: 'nama', label: 'Nama' }, { key: 'nim', label: 'NIM', render: r => r.nim ? esc(r.nim) : '–' },
+      { key: 'login', label: 'GitHub', render: r => r.login ? `<a href="https://github.com/${esc(r.login)}" target="_blank" rel="noopener">${esc(r.login)}</a>` : '<span style="color:var(--muted)">(kosong)</span>' },
       { key: 'commits', label: 'Commit', num: true, render: r => r.commits ?? '–' },
       { key: 'pr_merged', label: 'PR', num: true, render: r => r.pr_merged ?? '–' },
       { key: 'konsistensi', label: 'Kesesuaian', num: true, render: r => fmt(r.konsistensi) },
@@ -173,16 +191,20 @@
 
     // rincian kelompok
     const host = $('#groups');
-    D.groups.forEach(g => {
+    host.innerHTML = '';
+    const warnHtml = g => (g.roster_warnings || []).length ? `<div class="note warn-note"><i class="fas fa-circle-info"></i> <b>Catatan roster:</b><ul>${g.roster_warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '';
+    G.forEach(g => {
       const card = document.createElement('div');
       card.className = 'ev-card'; card.id = 'g-' + slug(g.kelompok);
       if (g.status !== 'ok') {
-        card.innerHTML = `<h3>${esc(g.kelompok)}</h3><p class="ev-sub">${esc(g.judul)}</p><p class="err">${esc(g.error)}</p>`;
+        card.innerHTML = `<p class="eyebrow" style="margin:0">${esc(g.kelompok)}</p><h3>${esc(g.judul)}</h3>
+          <p class="err"><i class="fas fa-triangle-exclamation"></i> ${esc(g.error)}</p>
+          <p class="ev-sub">Anggota: ${g.members.map(m => `${esc(m.nama)}${m.nim ? ' (' + esc(m.nim) + ')' : ''}`).join(', ')}</p>${warnHtml(g)}`;
         host.appendChild(card); return;
       }
-      const s = g.stats, logins = g.members.map(m => m.login);
-      const colorOf = k => { const i = logins.indexOf(k); return i >= 0 ? SERIES[i] : 'var(--series-5)'; };
-      const nameOf = k => (g.members.find(m => m.login === k) || {}).nama || k + ' (di luar roster)';
+      const s = g.stats, keys = g.members.map(m => m.key || m.login);
+      const colorOf = k => { const i = keys.indexOf(k); return i >= 0 && i < SERIES.length ? SERIES[i] : 'var(--series-other)'; };
+      const nameOf = k => (g.members.find(m => (m.key || m.login) === k) || {}).nama || k + ' (di luar roster)';
       const chart = dailyChart(g, colorOf, nameOf);
       const labels = Object.entries(g.kesesuaian.labels).map(([k, v]) => `<span class="chip">${esc(k)}: ${v}</span>`).join('');
       const d0 = new Date(s.first).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
@@ -213,14 +235,15 @@
           <th class="num">+/− baris</th><th class="num">File</th><th class="num">Hari aktif</th><th class="num">PR</th><th class="num">Review</th>
           <th class="num">Kesesuaian</th><th class="num">Tugas ✓</th><th class="num">Porsi</th><th class="num">Faktor</th></tr></thead>
           <tbody>${g.members.map(m => `<tr>
-            <td><span class="swatch" style="background:${colorOf(m.login)}"></span>${esc(m.nama)}<br><span style="color:var(--muted);font-size:.76rem">@${esc(m.login)}</span></td>
-            <td>${esc(m.nim)}</td><td>${esc(m.tugas) || '–'}</td>
+            <td><span class="swatch" style="background:${colorOf(m.key || m.login)}"></span>${esc(m.nama)}<br><span style="color:var(--muted);font-size:.76rem">${m.login ? '@' + esc(m.login) : '(akun GitHub kosong)'}</span></td>
+            <td>${m.nim ? esc(m.nim) : '–'}</td><td>${esc(m.tugas) || '–'}</td>
             <td class="num">${m.commits}</td>
             <td class="num">+${m.additions} / −${m.deletions}</td><td class="num">${m.files}</td><td class="num">${m.hari_aktif}</td>
             <td class="num">${m.pr_merged}/${m.pr_dibuat}</td><td class="num">${m.review}</td>
             <td class="num">${fmt(m.konsistensi)}</td><td class="num">${pct(m.pemenuhan)}</td>
             <td class="num">${pct(m.share)}</td><td class="num">${statusPill(m.faktor)}</td></tr>`).join('')}
           </tbody></table></div>
+        ${warnHtml(g)}
         ${g.unmapped.length ? `<div class="note"><i class="fas fa-user-question"></i> Commit dari akun di luar roster: ${g.unmapped.map(u => `${esc(u.identitas)} (${u.commits} commit)`).join(', ')}.</div>` : ''}
         ${g.members.some(m => m.commits === 0) ? `<div class="note" style="background:#fbeceb;color:var(--bad)"><i class="fas fa-triangle-exclamation"></i> Tidak ditemukan commit dari: ${g.members.filter(m => m.commits === 0).map(m => esc(m.nama)).join(', ')}.</div>` : ''}
 
@@ -245,6 +268,8 @@
       host.appendChild(card);
       bindChart(card, g, chart, nameOf, colorOf);
     });
+    }
+    pick(location.hash.slice(1));
   }).catch(e => {
     $('#groups').innerHTML = `<p class="err">Gagal memuat data/summary.json: ${esc(e.message)}</p>`;
   });

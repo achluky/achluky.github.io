@@ -49,17 +49,16 @@ style: |
 
 # Capaian Pembelajaran & Agenda
 
-> Mahasiswa mampu memahami konsep **graph mining** dan **community detection**, menghitung secara manual hal-hal dasar (seperti modularity, edge betweenness, ΔQ), serta mengenali perkembangan metode terbaru.
+> Mahasiswa mampu memahami konsep **graph mining** dan **community detection**, hal-hal dasar (seperti modularity, edge betweenness, ΔQ), serta mengenali perkembangan terbaru.
 
 1. Motivasi: data berbentuk **graf** & ragam tugas graph mining
-2. Dasar graf: representasi, derajat, densitas, *clustering coefficient*
+2. Dasar graf: representasi, derajat, densitas, *clustering coefficient*, **degree & betweenness centrality**
 3. Apa itu **komunitas**? Jenis & taksonomi metode
-4. **Modularity** — definisi & hitung manual
+4. **Modularity** — definisi
 5. Algoritma klasik: **Girvan–Newman**, **Louvain**, **Leiden**, *Label Propagation*, **Spectral**, Infomap
 6. Komunitas *overlapping*: **Clique Percolation**
 7. Evaluasi: Q, *conductance*, NMI, ARI · studi kasus **Karate Club**
 8. **Perkembangan terbaru**: embedding, GNN, komunitas dinamis, GraphRAG
-9. Implementasi Python · latihan
 
 ---
 
@@ -116,7 +115,7 @@ Representasi & ukuran dasar
 
 # Definisi & Representasi Graf
 
-Graf $G = (V, E)$ dengan $n = |V|$ simpul dan $m = |E|$ sisi.
+Graf $G = (V, E)$ dengan $n = |V|$ simpul (node) dan $m = |E|$ sisi (edge).
 
 | Jenis | Keterangan |
 |---|---|
@@ -180,25 +179,282 @@ $$\rho = \frac{2m}{n(n-1)} = \frac{22}{8 \cdot 7} = \frac{22}{56} = 0{,}393$$
 
 Graf nyata umumnya sangat *sparse* ($\rho \ll 0{,}01$).
 
+
+---
+
+
+# Clustering Coefficient: "Teman dari Temanku adalah Temanku"
+
+> **Clustering coefficient (koefisien kluster)**: ukuran seberapa besar kecenderungan node-node dalam suatu jaringan atau graf untuk saling terhubung dan membentuk kelompok yang rapat.
+
+> Pada community detection (deteksi komunitas), metrik ini digunakan untuk mengukur kohesi atau kualitas struktur komunitas di dalam grafcommunity detection (deteksi komunitas), metrik ini digunakan untuk mengukur kohesi atau kualitas struktur komunitas di dalam graf
+
+- **Local coefficient**: Mengukur seberapa dekat tetangga dari suatu node tertentu saling terhubung satu sama lain.
+- Global coefficient: Mengukur kerapatan kluster di seluruh jaringan berdasarkan rasio segitiga tertutup (closed triplets) dibandingkan dengan total triplet yang mungkin ada
+
 ---
 
 # Clustering Coefficient: "Teman dari Temanku adalah Temanku"
 
-$C_i = \frac{\text{jumlah sisi di antara tetangga } i}{\binom{k_i}{2}} = \frac{2\,T_i}{k_i(k_i-1)}$
+$$C_i = \frac{\text{jumlah sisi di antara tetangga } i}{\binom{k_i}{2}} = \frac{2\,T_i}{k_i(k_i-1)}$$
 
-| Simpul | Tetangga | Sisi antar-tetangga | $\binom{k_i}{2}$ | $C_i$ |
+**Pertanyaan yang dijawab**: *dari semua pasangan teman simpul $i$, berapa persen yang juga saling berteman?*
+
+| Simbol | Arti |
+|---|---|
+| $k_i$ | Derajat simpul $i$ = banyaknya tetangga (teman) |
+| $\binom{k_i}{2} = \dfrac{k_i(k_i-1)}{2}$ | Banyaknya **pasangan tetangga yang mungkin** — nilai maksimum jika semua tetangga saling terhubung |
+| $T_i$ | Banyaknya sisi yang **benar-benar ada** di antara tetangga $i$ = jumlah **segitiga** yang melalui $i$ |
+
+---
+# Clustering Coefficient: "Teman dari Temanku adalah Temanku"
+
+Kedua bentuk setara: $C_i = \dfrac{T_i}{\binom{k_i}{2}} = \dfrac{T_i}{k_i(k_i-1)/2} = \dfrac{2T_i}{k_i(k_i-1)}$
+
+- $C_i = 1$ → semua teman $i$ saling kenal
+- $C_i = 0$ → tak satu pun teman $i$ saling kenal
+- $k_i < 2$ → tidak ada pasangan tetangga, $C_i$ tidak terdefinisi
+
+---
+
+# Hitung Manual $C_i$: Langkah demi Langkah
+
+**Simpul 2** — simpul di dalam kelompok
+
+1. Tetangga = {1, 3, 4} → $k_2 = 3$
+2. Pasangan tetangga yang mungkin: $\binom{3}{2} = 3$ → (1,3), (1,4), (3,4)
+3. Cek di daftar sisi: (1,3) ✓ · (1,4) ✗ · (3,4) ✓ → $T_2 = 2$
+4. $C_2 = 2/3 = \mathbf{0{,}667}$ — dua segitiga melalui simpul 2: {1,2,3} dan {2,3,4}
+
+**Simpul 4** — simpul jembatan
+
+1. Tetangga = {2, 3, 5} → $k_4 = 3$ → 3 pasangan yang mungkin
+2. Cek: (2,3) ✓ · (2,5) ✗ · (3,5) ✗ → $T_4 = 1$
+3. $C_4 = 1/3 = \mathbf{0{,}333}$
+
+> Simpul 5 adalah tetangga simpul 4 dari kelompok kanan yang **tidak mengenal** teman-teman simpul 4 di kelompok kiri — itulah yang menurunkan $C_4$.
+
+---
+
+# Nilai $C_i$ Semua Simpul
+
+| Simpul | Tetangga | Pasangan tetangga yang terhubung | $\binom{k_i}{2}$ | $C_i$ |
 |---|---|---|---|---|
-| 1 | {2, 3} | (2,3) | 1 | **1,000** |
-| 2 | {1, 3, 4} | (1,3), (3,4) | 3 | **0,667** |
-| 4 | {2, 3, 5} | (2,3) | 3 | **0,333** |
-| 5 | {4, 6, 7} | (6,7) | 3 | **0,333** |
-| 8 | {6, 7} | (6,7) | 1 | **1,000** |
+| 1 | {2, 3} | (2,3) ✓ | 1 | **1,000** |
+| 2 | {1, 3, 4} | (1,3) ✓, (3,4) ✓, (1,4) ✗ | 3 | **0,667** |
+| 3 | {1, 2, 4} | (1,2) ✓, (2,4) ✓, (1,4) ✗ | 3 | **0,667** |
+| 4 | {2, 3, 5} | (2,3) ✓, (2,5) ✗, (3,5) ✗ | 3 | **0,333** |
+| 5 | {4, 6, 7} | (6,7) ✓, (4,6) ✗, (4,7) ✗ | 3 | **0,333** |
+| 6 | {5, 7, 8} | (5,7) ✓, (7,8) ✓, (5,8) ✗ | 3 | **0,667** |
+| 7 | {5, 6, 8} | (5,6) ✓, (6,8) ✓, (5,8) ✗ | 3 | **0,667** |
+| 8 | {6, 7} | (6,7) ✓ | 1 | **1,000** |
 
 <br/>
 
-Simetris: $C_3 = C_6 = C_7 = 0{,}667$. Rata-rata $\bar{C} = (1 + 4 \times 0{,}667 + 2 \times 0{,}333 + 1)/8 = 0{,}667$.
+**"Simetris"** = graf contoh berbentuk **cermin**: kelompok kiri {1,2,3,4} dan kanan {5,6,7,8} berstruktur sama, dan di dalam tiap kelompok simpul 2 & 3 berposisi setara.
 
-> Simpul **4 dan 5** (penghubung kedua kelompok) memiliki $C_i$ terendah — indikasi awal adanya **batas komunitas**.
+---
+
+# Nilai $C_i$ Semua Simpul
+
+| Kiri | ↔ | Kanan | Posisi |
+|---|---|---|---|
+| 1 | ↔ | 8 | Ujung luar, derajat 2 |
+| 2, 3 | ↔ | 6, 7 | Simpul tengah, derajat 3 |
+| 4 | ↔ | 5 | Simpul jembatan, derajat 3 |
+
+<br/>
+
+> Simpul berposisi setara **pasti** memiliki $C_i$ sama → cukup menghitung satu wakil.
+
+---
+
+# Rata-rata Clustering Coefficient $\bar{C}$ - Global
+
+Meringkas seluruh graf menjadi **satu angka**: $\bar C = \frac{1}{n}\sum_{i=1}^{n} C_i$
+
+| Simpul | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $C_i$ | 1 | 2/3 | 2/3 | 1/3 | 1/3 | 2/3 | 2/3 | 1 |
+
+<br/>
+
+Dikelompokkan: dua nilai **1** (simpul 1, 8), empat nilai **2/3** (simpul 2, 3, 6, 7), dua nilai **1/3** (simpul 4, 5):
+
+$$\bar C = \frac{1 + 1 + 4\cdot\tfrac{2}{3} + 2\cdot\tfrac{1}{3}}{8} = \frac{2 + \tfrac{8}{3} + \tfrac{2}{3}}{8} = \frac{16/3}{8} = \frac{2}{3} = \mathbf{0{,}667}$$
+
+> **Interpretasi**: rata-rata, **dua pertiga** pasangan teman dari setiap simpul juga saling berteman. Sebagai pembanding, graf acak dengan densitas sama memiliki clustering ≈ densitasnya (±0,39). 
+
+> Graf contoh jauh lebih **bergerombol** daripada acak → tanda awal adanya struktur komunitas.
+
+---
+
+# Clustering Coefficient & Batas Komunitas
+
+| Posisi simpul | $C_i$ | Tafsiran |
+|---|---|---|
+| Di dalam kelompok (1, 2, 3, 6, 7, 8) | Tinggi (0,667–1) | Teman-temannya saling kenal → berada di **inti komunitas** |
+| Jembatan (4, 5) | Rendah (0,333) | Menghubungkan dua kelompok yang anggotanya tidak saling kenal |
+
+<br/>
+
+> $C_i$ rendah menandai simpul di **batas komunitas** — konsisten dengan Girvan–Newman yang nanti menemukan sisi (4,5) sebagai jembatan dengan *edge betweenness* tertinggi (16).
+
+---
+
+# Clustering Coefficient & Batas Komunitas
+
+**Global clustering coefficient**:
+$$T = \frac{3 \times \text{jumlah segitiga}}{\text{jumlah triplet terhubung}} = \frac{3 \times 4}{20} = \mathbf{0{,}6}$$
+
+<br/>
+
+- Segitiga: {1,2,3}, {2,3,4}, {5,6,7}, {6,7,8} = 4
+- Triplet terhubung = $\sum_i \binom{k_i}{2} = 1+3+3+3+3+3+3+1 = 20$
+
+<br/>
+
+| Ukuran | Nilai | Pembobotan | NetworkX |
+|---|---|---|---|
+| $\bar C$ (rata-rata lokal) | 0,667 | Setiap simpul **sama** (simpul derajat 2 menyumbang 1 penuh) | `nx.average_clustering(G)` |
+| Transitivity $T$ | 0,600 | Simpul berderajat tinggi **lebih berbobot** | `nx.transitivity(G)` |
+
+---
+
+# Centrality: Simpul Mana yang Paling Penting?
+
+**Centrality** mengukur **seberapa penting / berpengaruh** sebuah simpul berdasarkan posisinya di graf. "Penting" dapat berarti berbeda-beda:
+
+| Ukuran | Simpul dianggap penting jika… | Analogi sosial |
+|---|---|---|
+| **Degree centrality** | Memiliki **banyak** koneksi langsung | Orang yang paling banyak teman |
+| **Betweenness centrality** | Sering berada **di antara** pasangan simpul lain (di lintasan terpendek) | Perantara / "makelar" / penjaga gerbang informasi |
+| Closeness centrality | Rata-rata **jaraknya dekat** ke semua simpul | Orang yang kabarnya cepat sampai ke semua orang |
+| Eigenvector / PageRank | Terhubung ke simpul yang **juga penting** | Berteman dengan orang-orang berpengaruh |
+
+<br/>
+
+> Pada pertemuan ini fokus pada **degree** dan **betweenness** — keduanya paling dasar dan langsung berkaitan dengan community detection (Girvan–Newman memakai versi **edge** dari betweenness).
+
+---
+
+# Graf Contoh
+
+![w:1080](images/p12_toy_graph.png)
+
+$E = \{(1,2),(1,3),(2,3),(2,4),(3,4),(4,5),(5,6),(5,7),(6,7),(6,8),(7,8)\}$ → $n = 8$, $m = 11$. 
+
+> Graf ini dipakai sebagai contoh dalam di seluruh slide.
+
+---
+
+# Degree Centrality
+
+$$C_D(i) = k_i \qquad\text{(mentah)} \qquad\qquad C_D'(i) = \frac{k_i}{n-1} \qquad\text{(ternormalisasi, } \in [0,1])$$
+
+$n - 1$ = jumlah koneksi **maksimum** yang mungkin dimiliki satu simpul (terhubung ke semua simpul lain).
+
+Pada graf contoh ($n = 8$, $n - 1 = 7$):
+
+| Simpul | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $k_i$ | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 2 |
+| $C_D'(i) = k_i/7$ | 0,286 | 0,429 | 0,429 | 0,429 | 0,429 | 0,429 | 0,429 | 0,286 |
+
+<br/>
+
+- Graf berarah: **in-degree** (popularitas, mis. jumlah *follower*) vs **out-degree** (aktivitas, mis. jumlah yang di-*follow*)
+- Graf berbobot: **strength** $s_i = \sum_j w_{ij}$
+- ✓ Sangat murah: $O(m)$ · ✗ Hanya melihat **tetangga langsung** — simpul 2, 3, 4, 5 bernilai **sama** (0,429), padahal simpul 4 dan 5 memegang peran jembatan yang jauh lebih penting
+
+
+---
+
+# Graf Contoh 
+
+![w:1080](images/p12_toy_graph.png)
+
+$E = \{(1,2),(1,3),(2,3),(2,4),(3,4),(4,5),(5,6),(5,7),(6,7),(6,8),(7,8)\}$ → $n = 8$, $m = 11$. 
+
+> Graf ini dipakai sebagai contoh dalam di seluruh slide.
+
+
+---
+
+# Betweenness Centrality (Freeman, 1977)
+
+$$C_B(v) = \sum_{s \neq v \neq t} \frac{\sigma_{st}(v)}{\sigma_{st}}$$
+
+| Simbol | Arti |
+|---|---|
+| $\sigma_{st}$ | Banyaknya **lintasan terpendek** dari $s$ ke $t$ |
+| $\sigma_{st}(v)$ | Banyaknya lintasan terpendek $s \to t$ yang **melewati** $v$ ($v$ bukan ujung) |
+| $\sigma_{st}(v)/\sigma_{st}$ | **Porsi** "tanggung jawab" $v$ atas pasangan $(s, t)$: 1 jika semua lintasan lewat $v$, 0,5 jika separuhnya |
+
+**Normalisasi** (graf tak berarah): dibagi jumlah pasangan $\{s,t\}$ yang tidak memuat $v$:
+$$C_B'(v) = \frac{C_B(v)}{\binom{n-1}{2}} = \frac{2\,C_B(v)}{(n-1)(n-2)} \in [0, 1] \qquad n = 8 \Rightarrow \binom{7}{2} = 21$$
+
+> **Intuisi**: jika $v$ dihapus, berapa banyak "jalur komunikasi terpendek" yang terputus atau harus memutar? Simpul dengan betweenness tinggi adalah **perantara** (*broker*) — sering berada **di batas antar-komunitas**.
+> Kombinasi C(a, b) = a!/b!(a-b)!
+
+---
+
+<!-- _class: small -->
+
+# Betweenness: Simpul 4, 2, dan 1
+
+**Simpul 4** (penghubung kelompok kiri–kanan). Setiap lintasan dari $\{1,2,3\}$ ke $\{5,6,7,8\}$ **wajib** lewat 4 (satu-satunya jalan ke sisi 4–5):
+$$C_B(4) = |\{1,2,3\}| \times |\{5,6,7,8\}| \times 1 = 3 \times 4 = \mathbf{12} \qquad C_B'(4) = 12/21 = \mathbf{0{,}571}$$
+Pasangan di dalam $\{1,2,3\}$ tidak lewat 4 (mis. 1–2, 1–3, 2–3 bertetangga langsung).
+
+**Simpul 2** — hanya pasangan yang berawal dari simpul 1 ke $\{4, \ldots, 8\}$ yang dapat melewati 2:
+
+| Pasangan $(s,t)$ | Lintasan terpendek | $\sigma_{st}$ | Lewat 2 | Kontribusi |
+|---|---|---|---|---|
+| (1, 4) | 1–2–4, 1–3–4 | 2 | 1 | 1/2 = 0,5 |
+| (1, 5) | 1–2–4–5, 1–3–4–5 | 2 | 1 | 0,5 |
+| (1, 6), (1, 7), (1, 8) | idem, lalu lanjut dari 5 | 2 | 1 | 3 × 0,5 = 1,5 |
+| Pasangan lain (mis. 3–5, 4–8) | tidak memakai 2 sebagai perantara | — | 0 | 0 |
+| | | | **$C_B(2)$** | **2,5** → $C_B' = 0{,}119$ |
+
+**Simpul 1** — satu-satunya pasangan tetangganya (2, 3) sudah terhubung langsung → $C_B(1) = \mathbf{0}$.
+
+---
+
+# Degree vs Betweenness pada Graf Contoh
+
+| Simpul | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Degree $C_D'$ | 0,286 | 0,429 | 0,429 | 0,429 | 0,429 | 0,429 | 0,429 | 0,286 |
+| Betweenness $C_B$ | 0 | 2,5 | 2,5 | **12** | **12** | 2,5 | 2,5 | 0 |
+| Betweenness $C_B'$ | 0 | 0,119 | 0,119 | **0,571** | **0,571** | 0,119 | 0,119 | 0 |
+
+<br/>
+
+- Degree **tidak dapat membedakan** simpul 2, 3, 4, 5 (semuanya punya 3 tetangga).
+- Betweenness langsung menyorot simpul **4 dan 5** sebagai **jembatan** antar-komunitas — konsisten dengan $C_i$ terendah (0,333) pada slide clustering coefficient.
+- Contoh ekstrem — **graf bintang** (1 pusat + 4 daun): pusat memiliki $C_D' = 1$ dan $C_B = \binom{4}{2} = 6$ ($C_B' = 1$); setiap daun $C_B = 0$.
+
+> Banyak teman (degree tinggi) ≠ posisi strategis (betweenness tinggi). Simpul berderajat kecil pun bisa sangat penting jika menjadi **satu-satunya jembatan**.
+
+---
+
+<!-- _class: small -->
+
+# Dari Node Betweenness ke Edge Betweenness & Komunitas
+
+| | **Node betweenness** $C_B(v)$ | **Edge betweenness** $\text{EB}(e)$ |
+|---|---|---|
+| Yang diukur | Simpul | Sisi |
+| Definisi | Porsi lintasan terpendek yang melewati **simpul** $v$ | Porsi lintasan terpendek yang melewati **sisi** $e$ |
+| Nilai tertinggi di graf contoh | Simpul 4 & 5: **12** | Sisi (4,5): **16** |
+| Dipakai untuk | Mencari tokoh perantara / *broker* | **Girvan–Newman**: hapus sisi EB tertinggi → komunitas terpisah |
+
+<br/> 
+
+EB(4,5) = 16 > $C_B(4)$ = 12 karena pasangan **(4, x)** dan **(x, 5)** ikut melewati sisi (4,5) meskipun simpul 4/5 adalah ujungnya: $4 \times 4 = 16$ vs $3 \times 4 = 12$.
+
+> Node betweenness menjawab "**siapa** perantaranya?", edge betweenness menjawab "**hubungan mana** yang menjadi jembatan?" — yang kedua langsung dapat dipakai untuk memotong graf menjadi komunitas.
 
 ---
 
@@ -212,16 +468,33 @@ Definisi, jenis, dan taksonomi metode
 
 # Apa Itu Komunitas?
 
-**Komunitas** = himpunan simpul yang **rapat terhubung di dalam** dan **jarang terhubung ke luar**.
+**Komunitas** = himpunan simpul yang **densitasnya rapat dan terhubung antar sesama simpul di dalam** dan **jarang terhubung dengan simpul ke luar**.
 
 Untuk subset $S \subseteq V$:
 
 | Ukuran | Rumus | Komunitas yang baik |
 |---|---|---|
 | Sisi internal | $m_S = \lvert\{(u,v) \in E : u,v \in S\}\rvert$ | besar |
-| Sisi potong (*cut*) | $c_S = \lvert\{(u,v) \in E : u \in S, v \notin S\}\rvert$ | kecil |
+| Sisi eksternal (*cut*) | $c_S = \lvert\{(u,v) \in E : u \in S, v \notin S\}\rvert$ | kecil |
 | Volume | $\text{vol}(S) = \sum_{i \in S} k_i$ | — |
 | **Conductance** | $\phi(S) = \dfrac{c_S}{\min(\text{vol}(S), \text{vol}(V \setminus S))}$ | kecil |
+
+
+---
+
+# Apa Itu Komunitas?
+
+> Contoh Graph
+
+
+![w:1080](images/p12_toy_graph.png)
+
+$E = \{(1,2),(1,3),(2,3),(2,4),(3,4),(4,5),(5,6),(5,7),(6,7),(6,8),(7,8)\}$ → $n = 8$, $m = 11$. 
+
+
+---
+
+# Apa Itu Komunitas?
 
 **Contoh** $S = \{1,2,3,4\}$: $m_S = 5$, $c_S = 1$ (sisi 4–5), $\text{vol}(S) = 2+3+3+3 = 11$, $\text{vol}(V\setminus S)=11$
 $$\phi(S) = \frac{1}{\min(11, 11)} = 0{,}091 \quad \Rightarrow \text{komunitas yang sangat baik}$$
@@ -236,7 +509,7 @@ $$\phi(S) = \frac{1}{\min(11, 11)} = 0{,}091 \quad \Rightarrow \text{komunitas y
 |---|---|---|
 | **Disjoint (partisi)** | Setiap simpul tepat di satu komunitas | Departemen dalam perusahaan |
 | **Overlapping** | Simpul boleh di beberapa komunitas | Seseorang anggota keluarga, kantor, dan klub olahraga |
-| **Hierarkis** | Komunitas bersarang di dalam komunitas | Fakultas → program studi → angkatan |
+| **Hierarkis** | Komunitas di dalam komunitas (nested comunity) | Fakultas → program studi → angkatan |
 | **Dinamis** | Komunitas lahir, tumbuh, bergabung, membelah, mati seiring waktu | Grup diskusi isu politik menjelang pemilu |
 | **Attributed** | Memakai struktur **dan** atribut simpul | Pengguna dengan relasi + teks unggahan |
 
@@ -273,7 +546,7 @@ Ide: komunitas yang baik memiliki **sisi internal lebih banyak daripada yang dih
 
 $$Q = \frac{1}{2m}\sum_{i,j}\left[A_{ij} - \frac{k_i k_j}{2m}\right]\delta(c_i, c_j)$$
 
-- $A_{ij}$ = sisi nyata; $\dfrac{k_i k_j}{2m}$ = peluang sisi $i$–$j$ pada graf acak (*configuration model*)
+- $A_{ij}$ = sisi (real edges) ; $\dfrac{k_i k_j}{2m}$ = peluang sisi $i$–$j$ pada graf acak (*configuration model*)
 - $\delta(c_i,c_j) = 1$ jika $i$ dan $j$ satu komunitas
 
 Bentuk per komunitas (lebih mudah dihitung manual) : $Q = \sum_{c}\left[\frac{L_c}{m} - \left(\frac{d_c}{2m}\right)^2\right]$
@@ -284,7 +557,7 @@ $L_c$ = jumlah sisi di dalam komunitas $c$; $d_c$ = jumlah derajat simpul di $c$
 
 ---
 
-# Hitung Manual: Partisi Baik vs Partisi Buruk
+# Partisi Baik vs Partisi Buruk
 
 **Partisi A** = $\{1,2,3,4\} \,|\, \{5,6,7,8\}$ ($m = 11$, $2m = 22$)
 
@@ -371,12 +644,12 @@ GIRVAN-NEWMAN(G):
 
 ---
 
-# Hitung Manual: Edge Betweenness Sisi Jembatan (4,5)
+# Edge Betweenness (4,5)
 
 Setiap lintasan terpendek dari $\{1,2,3,4\}$ ke $\{5,6,7,8\}$ **wajib** melalui sisi (4,5):
 $$\text{EB}(4,5) = |\{1,2,3,4\}| \times |\{5,6,7,8\}| = 4 \times 4 = \mathbf{16}$$
 
-Sisi (2,3): hanya pasangan (2,3) yang lintasan terpendeknya memakai sisi ini (1–4 punya dua jalur via 2 atau 3 dengan panjang sama tetapi tidak memakai sisi 2–3) → $\text{EB}(2,3) = 1$.
+> Sisi (2,3): hanya pasangan (2,3) yang lintasan terpendeknya memakai sisi ini (1–4 punya dua jalur via 2 atau 3 dengan panjang sama tetapi tidak memakai sisi 2–3) → $\text{EB}(2,3) = 1$.
 
 | Sisi | (4,5) | (2,4), (3,4), (5,6), (5,7) | (1,2), (1,3), (6,8), (7,8) | (2,3), (6,7) |
 |---|---|---|---|---|
@@ -387,6 +660,7 @@ Sisi (2,3): hanya pasangan (2,3) yang lintasan terpendeknya memakai sisi ini (1�
 Contoh EB(2,4) = 7,5: pasangan $\{1,2,3\} \times \{4,\ldots,8\}$ yang lewat 2→4. Dari 2: 5 pasangan (×1). Dari 1: 5 pasangan, separuh lewat 2 (×0,5) = 2,5. Total = 5 + 2,5 = **7,5**.
 
 > Iterasi 1: hapus (4,5) → dua komponen {1,2,3,4} dan {5,6,7,8}, **Q = 0,409**.
+
 
 ---
 
@@ -884,6 +1158,8 @@ $$E_H = \{(a,b),(a,c),(b,c),(c,d),(d,e),(e,f),(e,g),(f,g),(d,f)\}$$
 24. Tsitsulin, A., Palowitch, J., Perozzi, B., & Müller, E. (2023). Graph clustering with graph neural networks. *JMLR*, 24(127), 1–21.
 25. von Luxburg, U. (2007). A tutorial on spectral clustering. *Statistics and Computing*, 17(4), 395–416.
 26. Zachary, W. W. (1977). An information flow model for conflict and fission in small groups. *J. Anthropological Research*, 33(4), 452–473.
+27. Freeman, L. C. (1977). A set of measures of centrality based on betweenness. *Sociometry*, 40(1), 35–41.
+28. Brandes, U. (2001). A faster algorithm for betweenness centrality. *J. Mathematical Sociology*, 25(2), 163–177.
 
 ---
 

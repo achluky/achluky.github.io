@@ -11,11 +11,11 @@ Kriteria:
 Roster (CSV/TSV tanpa header):  kelompok, nim, nama, login_github, judul, url_repo
 
 Pemakaian:
-  python3 evaluate_repo.py --roster RB.csv [--deadline 2026-12-14] [--only "Kelompok 1"]
+  python3 evaluate_repo.py RA.csv RB.csv RC.csv [--deadline 2026-12-14] [--only "RB:Kelompok 1"]
 
 Hasil:
-  output/<repo>/...          rincian lokal (CSV, PNG, ringkasan.md) – tidak dipublikasikan
-  output/ringkasan_semua.md  ringkasan seluruh kelompok
+  output/<kelas>/<owner>__<repo>/...  rincian lokal (CSV, PNG, ringkasan.md) – tidak dipublikasikan
+  output/<kelas>/ringkasan_kelas.md   ringkasan per kelas
   data/summary.json          data untuk halaman index.html (dipublikasikan)
 
 Token GitHub diambil dari env GITHUB_TOKEN atau git credential helper (osxkeychain).
@@ -157,12 +157,12 @@ def match_member(cands, roster):
                 if len(c) >= 5 and len(k) >= 5 and (c in k or k in c):
                     s = max(s, 0.9)
                 if s > best_s:
-                    best, best_s = m["login"], s
+                    best, best_s = m["key"], s
     return best if best_s >= 0.75 else None
 
 
 def resolve_identities(commits, api_commits, roster):
-    lc = {m["login"].lower(): m["login"] for m in roster}
+    lc = {m["login"].lower(): m["key"] for m in roster if m["login"]}
     sha2login = {c["sha"]: (c.get("author") or {}).get("login") for c in api_commits}
     email2member = {}
     # pass 1: login GitHub hasil API
@@ -303,7 +303,7 @@ def nn(v, nd=3):
     return v
 
 
-GENERIC_TASK = re.compile(r"^(kerja|work|dev|develop|wip|tugas|branch|patch|temp|tmp|update|baru|new|\d+)$", re.I)
+GENERIC_TASK = re.compile(r"^((kerja|work|dev|develop|wip|tugas|branch|patch|temp|tmp|update|baru|new|tim|team|kelompok|group|main|master)?[-_ /]?\d*[-_ /]?)+$", re.I)
 
 W = {"commit": .20, "churn": .20, "file": .15, "pr": .20, "kolaborasi": .10, "lembar": .15}
 
@@ -311,14 +311,20 @@ W = {"commit": .20, "churn": .20, "file": .15, "pr": .20, "kolaborasi": .10, "le
 # ============================================================================
 # Evaluasi satu kelompok
 # ============================================================================
-def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
-    m = re.search(r"github\.com[/:]([^/]+)/([^/]+?)(?:\.git)?/?$", repo_url.strip())
+def evaluate_group(kelas, group, roster, repo_url, judul, token, deadline_arg):
+    m = re.search(r"github\.com[/:]([^/\s]+)/([^/\s]+?)(?:\.git)?/?$", repo_url.strip())
+    if not m:
+        print(f"\n=== {group}: URL repo tidak valid: {repo_url!r}")
+        return dict(kelompok=group, judul=judul, repo=repo_url, url=None, status="error",
+                    error=f"URL repo tidak valid di roster: \"{repo_url}\"",
+                    members=[dict(nama=r["nama"], nim=r["nim"], login=r["login"], key=r["key"]) for r in roster])
     owner, repo = m.groups()
-    out = BASE / "output" / repo
+    slugdir = f"{owner}__{repo}"
+    out = BASE / "output" / kelas / slugdir
     out.mkdir(parents=True, exist_ok=True)
     res = dict(kelompok=group, judul=judul, repo=f"{owner}/{repo}", url=f"https://github.com/{owner}/{repo}",
                status="ok", error=None,
-               members=[dict(nama=r["nama"], nim=r["nim"], login=r["login"]) for r in roster])
+               members=[dict(nama=r["nama"], nim=r["nim"], login=r["login"], key=r["key"]) for r in roster])
     print(f"\n=== {group}: {owner}/{repo}")
 
     gh = GH(owner, repo, token)
@@ -329,11 +335,11 @@ def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
                                           "pastikan akun achluky sudah diundang.")
         print("   !", res["error"]); return res
     try:
-        clone_or_update(f"https://github.com/{owner}/{repo}", BASE / "repos" / f"{repo}.git")
+        clone_or_update(f"https://github.com/{owner}/{repo}", BASE / "repos" / f"{slugdir}.git")
     except subprocess.CalledProcessError as e:
         res.update(status="error", error=f"Gagal clone: {(e.stderr or '')[:200]}")
         print("   !", res["error"]); return res
-    repo_dir = BASE / "repos" / f"{repo}.git"
+    repo_dir = BASE / "repos" / f"{slugdir}.git"
     default_branch = meta.get("default_branch", "main")
 
     branches = [b["name"] for b in gh.get_all("/branches")]
@@ -356,7 +362,7 @@ def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
                             comments=d.get("comments", 0) + d.get("review_comments", 0)))
     prs = pd.DataFrame(pr_rows, columns=["number", "author", "title", "head", "base", "created", "merged",
                                          "merged_by", "reviews", "reviewers", "comments"])
-    lc = {r["login"].lower(): r["login"] for r in roster}
+    lc = {r["login"].lower(): r["key"] for r in roster if r["login"]}
     def to_member(lg):
         if not isinstance(lg, str):
             return lg
@@ -395,7 +401,7 @@ def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
     if nm.empty:
         res.update(status="empty", error="Tidak ada commit dari anggota.")
         return res
-    members = [r["login"] for r in roster]
+    members = [r["key"] for r in roster]
     unmapped = nm[nm.member.str.startswith("?")].groupby("member").agg(
         commits=("sha", "size"), nama_git=("author_name", lambda s: ", ".join(sorted(set(s)))))
     nmm = nm[nm.member.isin(members)]          # commit kerja anggota roster
@@ -489,7 +495,7 @@ def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
                     t = re.sub(re.escape(tok[:-1]) + r"\w*", "", t, flags=re.I)
             t = re.sub(r"^[-_/ ]+|[-_/ ]+$", "", t)
             if t and not GENERIC_TASK.match(t):
-                tasks[r["login"]].add(t)
+                tasks[r["key"]].add(t)
     # Fallback: branch tugas tanpa NIM/nama (mis. feat/serving-api) → pemilik = pembuat PR terbanyak
     for b in branches:
         if b == default_branch or re.match(r"^(main|master|develop|dev|revert-)", b) or b.endswith(".md"):
@@ -567,7 +573,7 @@ def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
     (out / "ringkasan.md").write_text("\n".join(md), encoding="utf-8")
 
     # ---------------- JSON untuk halaman web ----------------
-    roster_by = {r["login"]: r for r in roster}
+    roster_by = {r["key"]: r for r in roster}
     R = lambda lg, c: result.at[lg, c]
     res.update(
         default_branch=default_branch,
@@ -584,7 +590,7 @@ def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
                         flagged=[dict(sha=r.sha, member=r.member.lstrip("?"), subject=r.subject, label=r.label,
                                       score=nn(r.score)) for r in flagged.itertuples()]),
         bobot=w,
-        members=[dict(nama=roster_by[lg]["nama"], nim=roster_by[lg]["nim"], login=lg,
+        members=[dict(nama=roster_by[lg]["nama"], nim=roster_by[lg]["nim"], login=roster_by[lg]["login"], key=lg,
                       alias=R(lg, "alias_git"),
                       commits=int(R(lg, "commit_non_merge")), merges=int(R(lg, "commit_merge")),
                       additions=int(R(lg, "additions")), deletions=int(R(lg, "deletions")),
@@ -610,39 +616,45 @@ def evaluate_group(group, roster, repo_url, judul, token, deadline_arg):
 
 
 # ============================================================================
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--roster", default=str(BASE / "RB.csv"))
-    ap.add_argument("--deadline", help="YYYY-MM-DD (default: tanggal commit terakhir tiap repo)")
-    ap.add_argument("--only", help="hanya kelompok tertentu, mis. 'Kelompok 1'")
-    ap.add_argument("--kelas", default="RB", help="label kelas untuk halaman web")
-    args = ap.parse_args()
+ZW = re.compile(r"[\u200b-\u200f\u2060\ufeff\u00ad]")
 
-    sep = "\t" if "\t" in open(args.roster, encoding="utf-8").readline() else ","   # TSV atau CSV
-    ros = pd.read_csv(args.roster, sep=sep, header=None, dtype=str,
+
+def load_roster(path):
+    """Baca roster CSV/TSV tanpa header: kelompok, nim, nama, login, judul, url.
+    Membersihkan spasi, karakter tak terlihat, baris kosong, dan judul multi-baris."""
+    first = open(path, encoding="utf-8").readline()
+    sep = "\t" if "\t" in first else ","
+    ros = pd.read_csv(path, sep=sep, header=None, dtype=str, quotechar='"',
                       names=["kelompok", "nim", "nama", "login", "judul", "url"]).fillna("")
-    ros = ros.apply(lambda c: c.str.strip())
-    token = get_token()
-    groups = []
-    for kel, g in ros.groupby("kelompok", sort=False):
-        if args.only and kel != args.only:
+    for c in ros.columns:
+        ros[c] = ros[c].map(lambda v: re.sub(r"\s+", " ", ZW.sub("", str(v))).strip())
+    ros["login"] = ros.login.str.lstrip("@")
+    ros = ros[(ros.nama != "") | (ros.login != "")]                 # buang baris anggota kosong
+    ros["key"] = [lg if lg else "~" + norm(nm) for lg, nm in zip(ros.login, ros.nama)]
+    return ros
+
+
+def roster_warnings(roster):
+    """Deteksi login yang tampak tertukar / tidak cocok dengan nama di roster."""
+    out = []
+    for m in roster:
+        if not m["nim"]:
+            out.append(f"NIM {m['nama']} kosong di roster.")
+        if not m["login"]:
+            out.append(f"Akun GitHub {m['nama']} kosong di roster; dicocokkan lewat nama.")
             continue
-        roster = g[["nim", "nama", "login"]].to_dict("records")
-        try:
-            groups.append(evaluate_group(kel, roster, g.url.iloc[0], g.judul.iloc[0], token, args.deadline))
-        except Exception as e:                        # satu kelompok gagal tidak menghentikan yang lain
-            import traceback; traceback.print_exc()
-            groups.append(dict(kelompok=kel, judul=g.judul.iloc[0], repo=g.url.iloc[0], url=g.url.iloc[0],
-                               status="error", error=f"Gagal dianalisis: {e}",
-                               members=[dict(nama=r["nama"], nim=r["nim"], login=r["login"]) for r in roster]))
+        names_only = lambda xs: [{**x, "login": ""} for x in xs]      # bandingkan login dengan NAMA saja
+        own = match_member([m["login"]], names_only([m]))
+        other = match_member([m["login"]], names_only([x for x in roster if x is not m]))
+        if not own and other:
+            who = next(x["nama"] for x in roster if x["key"] == other)
+            out.append(f"Login @{m['login']} tercatat milik {m['nama']}, tetapi lebih mirip nama {who} — "
+                       "kemungkinan tertukar, mohon cek roster.")
+    return out
 
-    groups.sort(key=lambda x: int(re.sub(r"\D", "", x["kelompok"]) or 0))
-    payload = dict(kelas=args.kelas, mata_kuliah="Machine Learning Operations (MLOps)",
-                   generated=datetime.now().strftime("%Y-%m-%d %H:%M"), bobot_faktor=W, groups=groups)
-    (BASE / "data").mkdir(exist_ok=True)
-    (BASE / "data" / "summary.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    md = [f"# Ringkasan Evaluasi Proyek – kelas {args.kelas}\n", f"Dibuat {payload['generated']}\n",
+def summarize_md(kelas, groups, generated):
+    md = [f"# Ringkasan Evaluasi Proyek – kelas {kelas}\n", f"Dibuat {generated}\n",
           "| Kelompok | Repo | Status | Commit kerja | PR merged | Keseriusan | Kesesuaian pesan | Faktor anggota |",
           "|---|---|---|---|---|---|---|---|"]
     for g in groups:
@@ -651,9 +663,66 @@ def main():
         fk = "; ".join(f"{m['nama'].split()[0]} {m['faktor']:.2f}" for m in g["members"])
         md.append(f"| {g['kelompok']} | {g['repo']} | ok | {g['stats']['commits_kerja']} | "
                   f"{g['stats']['prs_merged']} | {g['keseriusan']['score']} | {g['kesesuaian']['mean']:.2f} | {fk} |")
-    (BASE / "output").mkdir(exist_ok=True)
-    (BASE / "output" / "ringkasan_semua.md").write_text("\n".join(md), encoding="utf-8")
-    print("\nSelesai →", BASE / "data" / "summary.json")
+    for g in groups:
+        for w in g.get("roster_warnings", []):
+            md.append(f"\n- **{g['kelompok']}**: {w}")
+    return "\n".join(md)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("rosters", nargs="*", help="file roster per kelas, mis. RA.csv RB.csv RC.csv "
+                                               "(nama kelas = nama file). Default: semua R*.csv")
+    ap.add_argument("--deadline", help="YYYY-MM-DD (default: tanggal commit terakhir tiap repo)")
+    ap.add_argument("--only", help="hanya kelompok tertentu, mis. 'RB:Kelompok 1' atau 'Kelompok 1'")
+    args = ap.parse_args()
+    paths = [Path(p) for p in args.rosters] or sorted(BASE.glob("R*.csv"))
+
+    token = get_token()
+    gen = datetime.now().strftime("%Y-%m-%d %H:%M")
+    out_json = BASE / "data" / "summary.json"
+    # pertahankan kelas lain yang tidak diproses ulang kali ini
+    old = {}
+    if out_json.exists():
+        try:
+            old = {c["kelas"]: c for c in json.loads(out_json.read_text()).get("classes", [])}
+        except Exception:
+            old = {}
+    classes = dict(old)
+    for path in paths:
+        kelas = path.stem
+        ros = load_roster(path)
+        groups = []
+        for kel, g in ros.groupby("kelompok", sort=False):
+            if args.only and args.only not in (kel, f"{kelas}:{kel}"):
+                continue
+            roster = g[["nim", "nama", "login", "key"]].to_dict("records")
+            url, judul = g.url.iloc[0], g.judul.iloc[0]
+            try:
+                res = evaluate_group(kelas, kel, roster, url, judul, token, args.deadline)
+            except Exception as e:                    # satu kelompok gagal tidak menghentikan yang lain
+                import traceback; traceback.print_exc()
+                res = dict(kelompok=kel, judul=judul, repo=url, url=None, status="error",
+                           error=f"Gagal dianalisis: {e}",
+                           members=[dict(nama=r["nama"], nim=r["nim"], login=r["login"], key=r["key"]) for r in roster])
+            res["roster_warnings"] = roster_warnings(roster)
+            for w in res["roster_warnings"]:
+                print("   ⚠", w)
+            groups.append(res)
+        groups.sort(key=lambda x: int(re.sub(r"\D", "", x["kelompok"]) or 0))
+        if args.only and kelas in old:                # gabungkan dengan hasil lama kelas ini
+            keep = {g["kelompok"]: g for g in old[kelas]["groups"]}
+            keep.update({g["kelompok"]: g for g in groups})
+            groups = sorted(keep.values(), key=lambda x: int(re.sub(r"\D", "", x["kelompok"]) or 0))
+        classes[kelas] = dict(kelas=kelas, generated=gen, groups=groups)
+        (BASE / "output" / kelas).mkdir(parents=True, exist_ok=True)
+        (BASE / "output" / kelas / "ringkasan_kelas.md").write_text(summarize_md(kelas, groups, gen), encoding="utf-8")
+
+    payload = dict(mata_kuliah="Machine Learning Operations (MLOps)", generated=gen, bobot_faktor=W,
+                   classes=[classes[k] for k in sorted(classes)])
+    out_json.parent.mkdir(exist_ok=True)
+    out_json.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("\nSelesai →", out_json)
 
 
 if __name__ == "__main__":

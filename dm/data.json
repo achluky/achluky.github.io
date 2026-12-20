@@ -37,10 +37,12 @@
                 "Introduction to Outlier Detection",
                 "Statistical Methods for Outlier Detection",
                 "Distance-based Methods",
-                "Density-based Methods"
+                "Density-based Methods",
+                "Clustering- and Isolation-based Methods",
+                "Evaluation of Outlier Detection"
             ],
             "materials": [
-                { "label": "Slide Pertemuan 13", "href": "", "icon": "fas fa-file-pdf" }
+                { "label": "Slide Pertemuan 13", "href": "p13_outlier_detection.pdf", "icon": "fas fa-file-pdf" }
             ],
             "assessment": ""
         }

@@ -10,31 +10,33 @@
     },
     "weeks": [
         {
-            "number": "Minggu 9",
-            "title": "Transactions",
-            "objective": "Mahasiswa mampu memahami konsep Transactions dan Mamapu menentukan proses Transactions.",
-            "topics": ["Transactions"],
+            "number": "Minggu 13",
+            "title": "Vector Database",
+            "objective": "Mahasiswa mampu memahami konsep Vector Database. A vector database stores, indexes, and searches high-dimensional numerical arrays—called vector embeddings—to find data based on meaning and similarity rather than exact keyword matches. Vector databases are particularly useful for applications that require semantic search, recommendation systems, and machine learning tasks. They enable efficient retrieval of similar items based on their vector representations, making them ideal for handling unstructured data such as images, audio, and text. Key use case: Retrieval-Augmented Generation (RAG). Semantic & Multimodal Search, Recommendation Engines, Anomaly & Duplicate Detection",
+            "topics": ["Konsep vector database dan embedding", "Ukuran kemiripan: cosine, dot product, Euclid", "Indeks ANN: Flat, IVF, Product Quantization, HNSW", "Filter metadata, hybrid search, dan evaluasi (recall@k)", "Penerapan (RAG, semantic search, rekomendasi) dan implementasi pgvector, Chroma, FAISS"],
             "materials": [
-                { "label": "Slide Pertemuan 9", "href": "", "icon": "fas fa-file-pdf" }
+                { "label": "Slide Pertemuan 13: Vector Database", "href": "p13_vector_database.pdf", "icon": "fas fa-file-pdf" },
+                { "label": "Kode demo perhitungan (Python)", "href": "p13_vector_db_demo.py", "icon": "fas fa-file-code" }
             ],
             "assessment": ""
         },
         {
-            "number": "Minggu 10",
-            "title": "Concurrency Control",
-            "objective": "Mahasiswa mampu memahami konsep Concurrency",
-            "topics": ["Concurrency"],
+            "number": "Minggu 14",
+            "title": "No SQL Database",
+            "objective": " Mahasiswa mampu memahami konsep NoSQL Database. NoSQL databases are designed to handle large volumes of unstructured or semi-structured data, providing flexibility and scalability that traditional relational databases may lack. They are particularly useful for applications that require rapid development, horizontal scaling, and the ability to store diverse data types. Key use cases include real-time analytics, content management systems, and big data applications.",
+            "topics": ["Konsep NoSQL database dan perbedaannya dengan RDBMS", "Jenis-jenis NoSQL: Key-Value, Document, Column-Family, Graph", "Kelebihan dan kekurangan NoSQL database", "Penerapan NoSQL database dalam aplikasi modern"],
             "materials": [
-                { "label": "Slide Pertemuan 10", "href": "", "icon": "fas fa-file-pdf" }
+                { "label": "Slide Pertemuan 14: NoSQL Database", "href": "p14_nosql_database.pdf", "icon": "fas fa-file-pdf" },
+                { "label": "Kode demo perhitungan (Python)", "href": "p14_nosql_demo.py", "icon": "fas fa-file-code" }
             ],
             "assessment": ""
         },
         {
-            "number": "Minggu 11",
-            "title": "Recovery System",
-            "objective": "Mahasiswa mampu memahami konsep Recovery System",
+            "number": "Minggu 15",
+            "title": "Studi Kasus: Implementasi Vector Database dan NoSQL Database",
+            "objective": "",
             "topics": [
-                "Recovery System"
+                ""
             ],
             "materials": [
                 { "label": "Slide Pertemuan 11", "href": "", "icon": "fas fa-file-pdf" }

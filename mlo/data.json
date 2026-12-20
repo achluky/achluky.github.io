@@ -31,13 +31,18 @@
         },
         {
             "number": "Minggu 13",
-            "title": "Governance, Responsible AI, Regulatory Compliance and Ethics in Deep Learning",
-            "objective": "Mahasiswa mampu memahami konsep governance, responsible AI, dan etika dalam deep learning, termasuk tantangan dan pertimbangan etika yang muncul dalam pengembangan dan penerapan model deep learning.",
-            "topics": ["Introduction to Governance in AI", "Responsible AI Practices", "Ethical Considerations in Deep Learning", "Bias and Fairness in AI"],
-            "materials": [
-                { "label": "Slide Pertemuan 13", "href": "", "icon": "fas fa-file-pdf" }
+            "title": "Presentation Project",
+            "objective": "Mahasiswa mampu memahami konsep eksperimen model dan pelacakan dalam konteks deep learning, termasuk bagaimana mengelola eksperimen, melacak metrik, dan membandingkan hasil model. Mahasiswa jg mampu mengsimulasikan deployment model deep learning ke production environment. Mahasiswa juga mampu melakukan re-development model deep learning untuk meningkatkan performa model. Mampu menjelaskan proses MLOPS live case study dari awal hingga akhir. Live cicle MLOPS case study akan dilakukan di akhir pertemuan. Mahasiswa mampu memahami konsep eksperimen model dan pelacakan dalam konteks deep learning, termasuk bagaimana mengelola eksperimen, melacak metrik, dan membandingkan hasil model.",
+            "topics": [
+                "Project Management",
+                "Presentation Skills",
+                "Communicating Results",
+                "Project Evaluation"
             ],
-            "assessment": "Tugas dari setiap pembahasan terdapat pada slide pertemuan"
+            "materials": [
+                { "label": "Dokumen Project MLOps (Kriteria, Tools, Pengumpulan & Penilaian)", "href": "project/project_mlops.pdf", "icon": "fas fa-file-pdf" }
+            ],
+            "assessment": "Project kelompok: kriteria, tools wajib, cara pengumpulan, dan rubrik penilaian terdapat pada dokumen project"
         },
         {
             "number": "Minggu 14",

@@ -20,9 +20,18 @@
             --series-3: #00b894;
             --series-4: #f2a600;
             --series-5: #ee7fac;
+            --series-other: #a39e93;
             --good: #1f7a3a; --warn: #a86b00; --bad: #b3261e;
         }
         .wrapper.viz-root { max-width: 1240px; }
+        .ev-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+        .ev-tabs button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 10px 18px; font-weight: 600; font-size: .95rem; display: flex; flex-direction: column; align-items: flex-start; }
+        .ev-tabs button span { font-weight: 400; font-size: .74rem; color: var(--muted); }
+        .ev-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .ev-tabs button[aria-selected="true"] span { color: #e7f1ee; }
+        .ev-tabs button:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+        .warn-note { background: #fbf3e2; color: #6b4a00; }
+        .warn-note ul { margin: 4px 0 0 18px; padding: 0; }
         .ev-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 22px 0 30px; }
         .ev-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
         .ev-kpi .v { font-family: var(--serif); font-size: 1.9rem; color: var(--ink); line-height: 1.1; }
@@ -87,11 +96,12 @@
     <div class="course-page-head">
         <p class="eyebrow">Evaluasi Proyek &middot; <span id="mk"></span></p>
         <h1 class="name">Ringkasan Evaluasi Repositori Kelompok</h1>
-        <p class="bio">Penilaian berbasis riwayat GitHub: jumlah commit per kontributor, keseriusan &amp; intensitas pengerjaan,
+        <p class="bio">Penilaian berbasis riwayat GitHub untuk seluruh kelas (pilih kelas di bawah): jumlah commit per kontributor, keseriusan &amp; intensitas pengerjaan,
             kesesuaian pesan commit dengan file yang diubah, dan faktor kontribusi tiap anggota.
             <span id="gen" style="color:var(--muted)"></span></p>
     </div>
 
+    <div class="ev-tabs" id="tabs" role="tablist" aria-label="Pilih kelas"></div>
     <div class="ev-kpis" id="kpis"></div>
 
     <div class="ev-card">
